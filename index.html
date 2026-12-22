@@ -364,14 +364,15 @@ input,textarea,select{font-size:max(16px,1em)}
 .cc-pts .me{color:#e0ad2c}.cc-pts .op{color:#4aa3ff}
 .cc-cfg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:460px}
 .cc-cfg select{font:inherit;font-size:16px;padding:6px 10px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:var(--glass-2,var(--soft));color:inherit}
-.cc-cfg select option{color:#111}
+.cc-cfg select{color-scheme:light dark}
+.cc-cfg select option{background:#fff;color:#111}
 .cc-quit{font:inherit;font-size:.85rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(229,57,53,.45);background:rgba(229,57,53,.12);color:#ff8a80;cursor:pointer}
 .cc-confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%;max-width:460px;padding:10px 12px;border-radius:16px;background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.35);font-size:.88rem;text-align:center}
 .cc-confirm[hidden]{display:none}
 .cc-confirm button{font:inherit;font-size:.85rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:var(--glass-2,var(--soft));color:inherit;cursor:pointer}
 .cc-confirm button.yes{background:#e53935;border-color:#e53935;color:#fff}
 :root[data-theme="light"] .cc-quit{color:#c62828}
-@media (min-width:900px){#t-caca .cc-confirm{grid-column:2;grid-row:3;justify-content:flex-start;text-align:left}}
+@media (min-width:900px){#t-caca .cc-confirm{grid-column:2;grid-row:4;justify-content:flex-start;text-align:left}}
 .cc-wrap{position:relative;width:min(94vw,460px);aspect-ratio:1;flex:none;border-radius:20px;padding:6px;background:rgba(255,255,255,.94);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .cc-grid{position:relative;display:grid;width:100%;height:100%;z-index:2}
 .cc-grid span{display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
@@ -392,19 +393,19 @@ input,textarea,select{font-size:max(16px,1em)}
 .cc-tip{font-size:.8rem;color:var(--muted);text-align:center}
 .ic-caca{display:grid;grid-template-columns:repeat(3,14px);gap:2px}.ic-caca i{font-style:normal;font-size:.7rem;font-weight:900;background:#f2efe4;color:#1b1b1b;border-radius:3px;text-align:center;line-height:14px}.ic-caca i.on{background:var(--accent)}
 @media (min-width:900px){
-  #t-caca{display:grid;grid-template-columns:minmax(0,min(66vh,580px)) 290px;grid-template-rows:auto auto auto 1fr;column-gap:26px;row-gap:12px;align-content:start;align-items:start;justify-content:center;max-width:none}
+  #t-caca{display:grid;grid-template-columns:minmax(0,min(66vh,580px)) 290px;grid-template-rows:auto auto auto auto 1fr;column-gap:26px;row-gap:12px;align-content:start;align-items:start;justify-content:center;max-width:none}
   #t-caca .mini-head{grid-column:1 / span 2}
   #t-caca .cc-head{grid-column:2;grid-row:2;flex-direction:column;align-items:flex-start}
   #t-caca .cc-cfg{grid-column:2;grid-row:3;justify-content:flex-start}
-  #t-caca .cc-wrap{grid-column:1;grid-row:2 / span 3;width:100%}
-  #t-caca .cc-side{grid-column:2;grid-row:4;align-items:flex-start}
+  #t-caca .cc-wrap{grid-column:1;grid-row:2 / span 4;width:100%}
+  #t-caca .cc-side{grid-column:2;grid-row:5;align-items:flex-start}
   #t-caca .cc-list{justify-content:flex-start}#t-caca .cc-tip{text-align:left}
 }
 @media (orientation:landscape) and (max-height:520px){
   #t-caca{display:grid;grid-template-columns:auto minmax(220px,1fr);column-gap:14px;row-gap:6px;align-content:start;max-width:none;padding-top:6px}
   #t-caca .mini-head{display:none}
-  #t-caca .cc-wrap{grid-column:1;grid-row:1 / span 3;width:min(calc(100vh - 120px),420px)}
-  #t-caca .cc-head{grid-column:2;grid-row:1}#t-caca .cc-cfg{grid-column:2;grid-row:2}#t-caca .cc-side{grid-column:2;grid-row:3}
+  #t-caca .cc-wrap{grid-column:1;grid-row:1 / span 4;width:min(calc(100vh - 120px),420px)}
+  #t-caca .cc-head{grid-column:2;grid-row:1}#t-caca .cc-cfg{grid-column:2;grid-row:2}#t-caca .cc-confirm{grid-column:2;grid-row:3}#t-caca .cc-side{grid-column:2;grid-row:4}
 }
 /* ===================== LIQUID GLASS ===================== */
 :root:is([data-look="escuro"],[data-look="colorido"],[data-look="verde"]){--glass:rgba(255,255,255,.07);--glass-2:rgba(255,255,255,.12);--glass-line:rgba(255,255,255,.16);--glass-hi:rgba(255,255,255,.28);--glass-sh:rgba(0,0,0,.35);--blur:blur(22px) saturate(180%)}
@@ -475,7 +476,7 @@ input,textarea,select{font-size:max(16px,1em)}
   </div>
   <button class="link" id="btn-solo">🃏 Jogar sozinho</button>
   <button class="link" id="btn-install" hidden style="margin-top:0">📲 Instalar app</button>
-  <p class="muted small" style="opacity:.5;margin-top:6px">versão 23</p>
+  <p class="muted small" style="opacity:.5;margin-top:6px">versão 24</p>
 </main>
 
 <!-- Sala aberta, aguardando o amigo -->
@@ -2779,7 +2780,7 @@ async function keepAwake(on) {
   } catch { wakeLock = null; /* sem suporte ou bateria fraca */ }
 }
 if (isStandalone()) document.documentElement.classList.add('is-app');
-const APP_VERSION = 23;
+const APP_VERSION = 24;
 /** App instalado: ao voltar para ele, confere se há versão nova do site e recarrega (fora de partida). */
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return;
