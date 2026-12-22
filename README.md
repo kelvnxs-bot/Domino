@@ -92,7 +92,8 @@ Recarregou a página ou caiu a internet? Reconecta sozinho em poucos segundos, s
   tema (ou escolha um): Frutas, Animais, Cidades do Brasil, Futebol, Comidas, Profissões, Cores, Objetos da casa,
   Nordeste e Cripto. Níveis: **Normal** (10×10, 8 palavras, lista à mostra), **Difícil** (14×14, 14 palavras, todas as
   direções, lista só com o tamanho) e **Insano** (16×16, 20 palavras, temas misturados e letras-isca). O nível e o tema
-  podem ser trocados antes de alguém achar a primeira palavra. Sozinho, é contra o relógio, com recorde por nível.
+  podem ser trocados a qualquer hora; no meio da partida a troca pede confirmação e conta como desistência.
+  **Desistir** encerra a partida (ponto para o outro) e mostra em vermelho as palavras que faltavam. Sozinho, é contra o relógio, com recorde por nível.
 - **Jogo da Velha**: ✕ e ◯, quem começa alterna a cada partida.
 - **Ligue 4**: toque numa coluna para soltar a ficha; vence quem alinhar 4 (linha, coluna ou diagonal).
 - **Forca**: um escolhe a palavra (com dica opcional), o outro chuta letras — 6 erros completam a forca.

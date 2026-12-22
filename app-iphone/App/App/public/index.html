@@ -365,6 +365,13 @@ input,textarea,select{font-size:max(16px,1em)}
 .cc-cfg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:460px}
 .cc-cfg select{font:inherit;font-size:16px;padding:6px 10px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:var(--glass-2,var(--soft));color:inherit}
 .cc-cfg select option{color:#111}
+.cc-quit{font:inherit;font-size:.85rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(229,57,53,.45);background:rgba(229,57,53,.12);color:#ff8a80;cursor:pointer}
+.cc-confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%;max-width:460px;padding:10px 12px;border-radius:16px;background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.35);font-size:.88rem;text-align:center}
+.cc-confirm[hidden]{display:none}
+.cc-confirm button{font:inherit;font-size:.85rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:var(--glass-2,var(--soft));color:inherit;cursor:pointer}
+.cc-confirm button.yes{background:#e53935;border-color:#e53935;color:#fff}
+:root[data-theme="light"] .cc-quit{color:#c62828}
+@media (min-width:900px){#t-caca .cc-confirm{grid-column:2;grid-row:3;justify-content:flex-start;text-align:left}}
 .cc-wrap{position:relative;width:min(94vw,460px);aspect-ratio:1;flex:none;border-radius:20px;padding:6px;background:rgba(255,255,255,.94);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .cc-grid{position:relative;display:grid;width:100%;height:100%;z-index:2}
 .cc-grid span{display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
@@ -468,7 +475,7 @@ input,textarea,select{font-size:max(16px,1em)}
   </div>
   <button class="link" id="btn-solo">🃏 Jogar sozinho</button>
   <button class="link" id="btn-install" hidden style="margin-top:0">📲 Instalar app</button>
-  <p class="muted small" style="opacity:.5;margin-top:6px">versão 22</p>
+  <p class="muted small" style="opacity:.5;margin-top:6px">versão 23</p>
 </main>
 
 <!-- Sala aberta, aguardando o amigo -->
@@ -550,6 +557,7 @@ input,textarea,select{font-size:max(16px,1em)}
       <div class="mini-head cc-online"><div class="who"><span class="dot opp-dot"></span><span class="opp-name">Amigo</span><span class="muted small opp-status"></span></div><span class="muted small" id="caca-round"></span></div>
       <div class="cc-head"><div class="cc-tema" id="caca-tema"></div><div class="cc-pts" id="caca-pts"></div></div>
       <div class="cc-cfg" id="caca-cfg"></div>
+      <div class="cc-confirm" id="caca-confirm" hidden></div>
       <div class="cc-wrap" id="caca-wrap"><div class="cc-grid" id="caca-grid"></div></div>
       <div class="cc-side"><div class="turn" id="caca-turn" hidden></div><div class="cc-list" id="caca-list"></div><div class="cc-tip" id="caca-tip"></div><div class="row" id="caca-after"></div></div>
     </main>
@@ -1194,13 +1202,20 @@ const Caca = (() => {
     }
     return s;
   }
+  function quit(prev, seat, solo = false) {
+    if (prev.status !== 'playing') throw new GameError('A partida já terminou.');
+    const s = structuredClone(prev);
+    s.status = 'finished'; s.t1 = Date.now(); s.quit = seat;
+    s.winner = solo ? 2 : otherSeat(seat); s.scores[s.winner]++;
+    return s;
+  }
   const next = (s, cfg) => create(s.scores, s.round + 1, cfg || s.cfg);
   /** O que cada um recebe: palavras não achadas ficam sem posição (e sem nome nos níveis difíceis). */
   function view(s) {
     const hide = LEVELS[s.level].hide && s.status !== 'finished';
     return { ...s, words: s.words.map((p) => (p.by || s.status === 'finished' ? p : { len: p.w.length, by: 0, w: hide ? null : p.w })) };
   }
-  return { TEMAS, LEVELS, create, find, next, view };
+  return { TEMAS, LEVELS, create, find, quit, next, view };
 })();
 
 const GAMES = {
@@ -1389,7 +1404,7 @@ function onHostConn(conn) {
   });
   conn.on('close', () => { if (conn === app.conn) { app.conn = null; app.lastSeen = 0; render(); } });
 }
-const ACTIONS = ['pontos', 'u-play', 'u-draw', 'u-pass', 'u-call', 'u-catch', 'series', 'pick', 'exit', 'play', 'draw', 'pass', 'next', 'velha', 'ligue4', 'forca-word', 'forca-guess', 'caca', 'caca-cfg'];
+const ACTIONS = ['pontos', 'u-play', 'u-draw', 'u-pass', 'u-call', 'u-catch', 'series', 'pick', 'exit', 'play', 'draw', 'pass', 'next', 'velha', 'ligue4', 'forca-word', 'forca-guess', 'caca', 'caca-cfg', 'caca-quit'];
 const BESTS = [0, 3, 5, 7];
 function gameState(g) { return g === 'domino' ? app.full : app.S[g]; }
 function isFinished(g) { const st = gameState(g); return !!st && (g === 'domino' ? st.roundStatus : st.status) === 'finished'; }
@@ -1446,9 +1461,12 @@ function hostApply(seat, msg) {
       need('caca');
       const cfg = { level: Caca.LEVELS[msg.level] ? msg.level : 'dificil', tema: msg.tema === 'random' || Caca.TEMAS[msg.tema] ? msg.tema : 'random' };
       const st = S.caca;
-      if (st.status === 'playing' && st.words.some((w) => w.by)) throw new GameError('Termine esta partida para trocar o nível ou o tema.');
-      S.cacaCfg = cfg; S.caca = Caca.create(st.scores, st.round, cfg);
-    }
+      if (st.status === 'playing' && st.words.some((w) => w.by)) {
+        if (!msg.force) throw new GameError('Confirme a troca: ela encerra esta partida.');
+        const q = Caca.quit(st, seat, app.role === 'solo'); S.caca = q; recordSeries('caca'); // troca no meio = desistência
+        S.cacaCfg = cfg; S.caca = Caca.create(q.scores, q.round + 1, cfg); S.caca.ff = { by: seat, id: q.t0, level: cfg.level };
+      } else { S.cacaCfg = cfg; S.caca = Caca.create(st.scores, st.round, cfg); }
+    } else if (msg.t === 'caca-quit') { need('caca'); S.caca = Caca.quit(S.caca, seat, app.role === 'solo'); }
     else if (msg.t === 'pontos') { need('pontos'); S.pontos = Pontos.move(S.pontos, seat, msg.kind, Number(msg.i)); }
     else if (msg.t === 'u-play') { need('ultima'); S.ultima = Ultima.play(S.ultima, seat, String(msg.card), msg.color); }
     else if (msg.t === 'u-draw') { need('ultima'); S.ultima = Ultima.draw(S.ultima, seat); }
@@ -2257,10 +2275,25 @@ function renderCaca() {
   $('caca-tema').innerHTML = `${tema.ic} ${esc(tema.nome)}<small>${lv.nome} · ${st.n}×${st.n} · ${st.words.length} palavras</small>`;
   $('caca-pts').innerHTML = solo ? `<span class="me">${st.points[1]} de ${st.words.length}</span>`
     : `<span class="me">Você ${st.points[me]}</span><span class="op">${esc(nameOf(op))} ${st.points[op]}</span>`;
-  const canCfg = done || !st.words.some((w) => w.by), cfg = st.cfg;
-  $('caca-cfg').innerHTML = !canCfg ? '' :
+  const cfg = st.cfg;
+  $('caca-cfg').innerHTML =
     `<select id="caca-level" aria-label="Nível">${Object.entries(Caca.LEVELS).map(([k, l]) => `<option value="${k}" ${k === cfg.level ? 'selected' : ''}>${l.nome}</option>`).join('')}</select>` +
-    (cfg.level === 'insano' ? '' : `<select id="caca-temasel" aria-label="Tema"><option value="random">🎲 Tema aleatório</option>${Object.entries(Caca.TEMAS).map(([k, t]) => `<option value="${k}" ${k === cfg.tema ? 'selected' : ''}>${t.ic} ${t.nome}</option>`).join('')}</select>`);
+    (cfg.level === 'insano' ? '' : `<select id="caca-temasel" aria-label="Tema"><option value="random">🎲 Tema aleatório</option>${Object.entries(Caca.TEMAS).map(([k, t]) => `<option value="${k}" ${k === cfg.tema ? 'selected' : ''}>${t.ic} ${t.nome}</option>`).join('')}</select>`) +
+    (done ? '' : '<button class="cc-quit" id="caca-quit">Desistir</button>');
+  const cf = $('caca-confirm'), pend = app.cacaPend;
+  cf.hidden = !pend || done;
+  if (pend && !done) cf.innerHTML = pend.quit
+    ? `<span>Desistir desta partida? ${solo ? 'As palavras que faltam são mostradas.' : 'Conta como vitória para ' + esc(nameOf(op)) + '.'}</span><button class="yes" data-cc-yes="1">Desistir</button><button data-cc-no="1">Continuar jogando</button>`
+    : `<span>Trocar para <b>${Caca.LEVELS[pend.level].nome}</b> encerra esta partida${solo ? '' : ' (conta como desistência)'}.</span><button class="yes" data-cc-yes="1">Trocar</button><button data-cc-no="1">Cancelar</button>`;
+  if (done) app.cacaPend = null;
+  if (st.ff) { // alguém trocou de nível no meio: conta a desistência no ranking
+    let last = null; try { last = localStorage.getItem('mesa:cacaff'); } catch { /* */ }
+    if (last !== String(st.ff.id)) {
+      try { localStorage.setItem('mesa:cacaff', String(st.ff.id)); } catch { /* */ }
+      recordResult('caca', solo || st.ff.by === me ? 'perdeu' : 'ganhou');
+      if (st.ff.by !== me) toast(`${nameOf(st.ff.by)} desistiu e trocou para ${Caca.LEVELS[st.ff.level].nome}. Ponto para você!`);
+    }
+  }
   const g = $('caca-grid');
   if (g.dataset.key !== st.grid) {
     g.dataset.key = st.grid; app.cacaSeen = new Set(st.words.filter((w) => w.by).map((w) => w.w));
@@ -2281,8 +2314,13 @@ function renderCaca() {
   $('caca-tip').textContent = done ? '' : lv.decoys ? 'Todas as direções, e cuidado com as letras-isca: começos de palavras que não estão na lista.'
     : lv.hide ? 'Palavras em todas as direções, até de trás para frente.' : 'Arraste o dedo da primeira à última letra.';
   const box = $('caca-turn'); box.hidden = !done;
-  if (done) turnBox(box, st.winner === me, solo ? `Você achou todas! 🎉` : endTitle('caca', st),
-    solo ? `Tempo ${fmtTime(st.t1 - st.t0)}${st.record ? ' · novo recorde!' : ''}` : `${st.points[me]} × ${st.points[op]} palavras`);
+  if (done) {
+    const found = st.words.filter((w) => w.by).length;
+    const title = st.quit ? (st.quit === me ? 'Você desistiu' : `${esc(nameOf(st.quit))} desistiu — você venceu! 🎉`) : solo ? 'Você achou todas! 🎉' : endTitle('caca', st);
+    const sub = solo ? (st.quit ? `Achou ${found} de ${st.words.length} · as que faltavam estão em vermelho` : `Tempo ${fmtTime(st.t1 - st.t0)}${st.record ? ' · novo recorde!' : ''}`)
+      : `${st.points[me]} × ${st.points[op]} palavras${st.quit ? ' · as que faltavam estão em vermelho' : ''}`;
+    turnBox(box, st.winner === me && !solo, title, sub);
+  }
   afterButtons($('caca-after'), done, 'caca');
 }
 const ccDrag = { on: false };
@@ -2323,8 +2361,19 @@ $('caca-wrap').addEventListener('pointerup', ccEnd);
 $('caca-wrap').addEventListener('pointercancel', ccEnd);
 $('t-caca').addEventListener('change', (e) => {
   if (e.target.id !== 'caca-level' && e.target.id !== 'caca-temasel') return;
-  const cfg = app.G.caca.cfg;
-  act({ t: 'caca-cfg', level: $('caca-level').value, tema: $('caca-temasel')?.value || cfg.tema });
+  const st = app.G.caca, msg = { t: 'caca-cfg', level: $('caca-level').value, tema: $('caca-temasel')?.value || st.cfg.tema };
+  if (msg.level === 'insano') msg.tema = 'random';
+  if (st.status === 'playing' && st.words.some((w) => w.by)) { app.cacaPend = msg; renderCaca(); return; } // pede confirmação
+  act(msg);
+});
+$('t-caca').addEventListener('click', (e) => {
+  if (e.target.closest('#caca-quit')) { app.cacaPend = { quit: true }; renderCaca(); }
+  else if (e.target.closest('[data-cc-no]')) { app.cacaPend = null; renderCaca(); }
+  else if (e.target.closest('[data-cc-yes]')) {
+    const pend = app.cacaPend; app.cacaPend = null;
+    if (pend?.quit) act({ t: 'caca-quit' }); else if (pend) act({ ...pend, force: true });
+    renderCaca();
+  }
 });
 setInterval(() => { const c = $('caca-clock'); if (c && app.G?.screen === 'caca' && app.G.caca?.status === 'playing') c.textContent = fmtTime(cacaElapsed(app.G.caca)); }, 1000);
 window.addEventListener('resize', () => { if (app.G?.screen === 'caca') renderCaca(); });
@@ -2730,7 +2779,7 @@ async function keepAwake(on) {
   } catch { wakeLock = null; /* sem suporte ou bateria fraca */ }
 }
 if (isStandalone()) document.documentElement.classList.add('is-app');
-const APP_VERSION = 22;
+const APP_VERSION = 23;
 /** App instalado: ao voltar para ele, confere se há versão nova do site e recarrega (fora de partida). */
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return;
