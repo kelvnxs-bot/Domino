@@ -375,7 +375,7 @@ input,textarea,select{font-size:max(16px,1em)}
 @media (min-width:900px){#t-caca .cc-confirm{grid-column:2;grid-row:4;justify-content:flex-start;text-align:left}}
 .cc-wrap{position:relative;width:min(94vw,460px);flex:none;border-radius:20px;padding:6px;background:rgba(255,255,255,.94);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .cc-grid{position:relative;display:grid;width:100%;z-index:2;overflow:hidden}
-.cc-grid span{min-width:0;min-height:0;line-height:1;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
+.cc-grid span{position:relative;z-index:2;min-width:0;min-height:0;line-height:1;display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
 .cc-hl{position:absolute;z-index:1;border-radius:999px;pointer-events:none}
 .cc-hl.s1{background:rgba(243,198,79,.55);box-shadow:inset 0 0 0 2px rgba(200,150,20,.7)}
 .cc-hl.s2{background:rgba(90,170,255,.45);box-shadow:inset 0 0 0 2px rgba(40,120,220,.6)}
@@ -560,7 +560,7 @@ input,textarea,select{font-size:max(16px,1em)}
     <button class="link" id="btn-continue" hidden></button>
   </div>
   <div class="home-actions"><button class="pill-btn" id="btn-solo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Jogar sozinho</span></button><button class="pill-btn" id="btn-install" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Instalar app</span></button></div>
-  <p class="muted small" style="opacity:.5;margin-top:6px">versão 27</p>
+  <p class="muted small" style="opacity:.5;margin-top:6px">versão 28</p>
 </main>
 
 <!-- Sala aberta, aguardando o amigo -->
@@ -2867,7 +2867,7 @@ async function keepAwake(on) {
   } catch { wakeLock = null; /* sem suporte ou bateria fraca */ }
 }
 if (isStandalone()) document.documentElement.classList.add('is-app');
-const APP_VERSION = 27;
+const APP_VERSION = 28;
 /** App instalado: ao voltar para ele, confere se há versão nova do site e recarrega (fora de partida). */
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return;
