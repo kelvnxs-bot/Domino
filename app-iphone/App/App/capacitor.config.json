@@ -8,7 +8,8 @@
 	},
 	"ios": {
 		"contentInset": "never",
-		"backgroundColor": "#0b3326"
+		"backgroundColor": "#050607"
 	},
-	"packageClassList": []
+	"packageClassList": [],
+	"appendUserAgent": "MesaCam/1"
 }

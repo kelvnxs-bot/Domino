@@ -29,6 +29,8 @@ No app, a tela não apaga durante a partida e o celular vibra quando chega a sua
 
 1. Abra o site, digite seu nome e toque em **Gerar número da sala**. Aparece um número de 4 dígitos (ex.: 4821).
 2. Toque em **Mandar no WhatsApp** (ou **Copiar convite**): vai o número e o link.
+   Ou mostre o **QR code** que aparece embaixo do número: o amigo lê com a câmera do celular ou no botão de QR
+   da tela inicial do app (ao lado de Entrar), e já entra na sala.
 3. Seu amigo digita o nome dele e o **número da sala** e toca em **Entrar na sala**.
    Pelo link, o número já vem preenchido (e se o nome dele já estiver salvo, entra direto).
    Os dois caem no menu: qualquer um escolhe o jogo e os dois entram juntos.
