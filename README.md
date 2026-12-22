@@ -1,7 +1,7 @@
 # Mesa de Jogos
 
 Jogos para dois pelo celular ou computador: gere o número da sala, passe para um amigo e escolham no menu entre
-**Dominó, Caça-palavras, Última!, Pontinhos, Jogo da Velha, Ligue 4 e Forca**. Tem chat com mensagens rápidas ("Calma aí", "Já volto"…),
+**Dominó, Caça-palavras, Stop, Última!, Pontinhos, Jogo da Velha, Ligue 4 e Forca**. Tem chat com mensagens rápidas ("Calma aí", "Já volto"…),
 que continua o mesmo em todos os jogos. O jogo inteiro é o `index.html`, sem servidor próprio, sem banco de
 dados e sem cadastro.
 
@@ -96,6 +96,11 @@ Recarregou a página ou caiu a internet? Reconecta sozinho em poucos segundos, s
   direções, lista só com o tamanho) e **Insano** (16×16, 20 palavras, temas misturados e letras-isca). O nível e o tema
   podem ser trocados a qualquer hora; no meio da partida a troca pede confirmação e conta como desistência.
   **Desistir** encerra a partida (ponto para o outro) e mostra em vermelho as palavras que faltavam. Sozinho, é contra o relógio, com recorde por nível.
+- **Stop** (adedonha, para dois): sorteia uma letra e os dois preenchem ao mesmo tempo Nome, Cidade, Animal, Fruta,
+  Cor, Objeto, Profissão e Marca. Com tudo preenchido, aperte **STOP!**: o outro tem 3 segundos. Se ninguém apertar,
+  a rodada fecha em 2 minutos. Depois cada um confere as respostas do outro (✓/✗; as que não começam com a letra já
+  vêm recusadas). Pontos: 10 resposta só sua, 5 se os dois escreveram igual, 0 em branco ou recusada.
+  5 rodadas por partida; vence quem somar mais.
 - **Jogo da Velha**: ✕ e ◯, quem começa alterna a cada partida.
 - **Ligue 4**: toque numa coluna para soltar a ficha; vence quem alinhar 4 (linha, coluna ou diagonal).
 - **Forca**: um escolhe a palavra (com dica opcional), o outro chuta letras — 6 erros completam a forca.

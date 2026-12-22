@@ -356,6 +356,66 @@ input,textarea,select{font-size:max(16px,1em)}
   #t-domino .monte{gap:0}
   .velha{width:min(70vh,330px);height:min(70vh,330px)}
 }
+/* ---------- stop ---------- */
+#t-stop{gap:12px}
+#stop-body{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.sp-top{display:flex;align-items:center;gap:14px;width:100%;max-width:820px}
+.sp-letter{flex:none;width:78px;height:78px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;font-weight:900;color:#1b1405;
+  background:radial-gradient(circle at 30% 25%,#fff3c4,#f3c64f 55%,#b8860b);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 10px 26px rgba(243,198,79,.3)}
+.sp-letter.spin{animation:spspin .6s ease}
+@keyframes spspin{0%{transform:rotateX(90deg) scale(.7)}100%{transform:none}}
+.sp-info{flex:1;min-width:0}.sp-info b{display:block;font-size:1.05rem}.sp-info small{color:var(--muted);font-size:.8rem}
+.sp-timer{flex:none;display:flex;flex-direction:column;align-items:center;font-weight:800}
+.sp-timer small{font-size:.68rem;color:var(--muted);font-weight:600;margin-top:2px}
+.sp-ring{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sp-ring span{width:44px;height:44px;border-radius:50%;background:var(--felt-3,#0b0d0f);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.sp-ring.hot span{color:#ff6b5f}
+.sp-opp{width:100%;max-width:820px;display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.sp-opp b{color:#4aa3ff}
+.sp-bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.sp-bar i{display:block;height:100%;background:#4aa3ff;border-radius:99px;transition:width .3s}
+.sp-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;max-width:820px}
+.sp-f{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--glass-line,var(--line));transition:border-color .15s}
+.sp-f label{flex:none;width:92px;font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sp-f input{flex:1;min-width:0;width:auto;margin:0;padding:0;border:0;background:none;outline:0;color:var(--ink);font:inherit;font-size:16px;font-weight:700}
+.sp-f input:disabled{opacity:.6}
+.sp-f .mk{flex:none;font-size:.72rem;font-weight:800}
+.sp-f.ok{border-color:rgba(91,227,125,.45)}.sp-f.ok .mk{color:#5be37d}
+.sp-f.bad{border-color:rgba(229,57,53,.5)}.sp-f.bad .mk{color:#ff8a80}
+.sp-f:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,193,90,.18)}
+.sp-stop{width:100%;max-width:420px;height:62px;border-radius:20px;border:0;font:inherit;font-size:1.35rem;font-weight:900;letter-spacing:.08em;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#ff5a4f,#d92c22);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 12px 28px rgba(217,44,34,.35)}
+.sp-stop small{display:block;font-size:.7rem;letter-spacing:0;font-weight:600;opacity:.85}
+.sp-stop:disabled{filter:grayscale(.7);opacity:.55;cursor:default}
+.sp-count{font-size:3.4rem;font-weight:900;color:#ff6b5f;text-align:center;line-height:1}
+.sp-count small{display:block;font-size:.85rem;color:var(--muted);font-weight:700}
+.sp-tab{width:100%;max-width:820px;display:flex;flex-direction:column;gap:8px}
+.sp-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;align-items:stretch}
+.sp-row .cat{grid-column:1 / span 2;padding-left:4px;display:flex;align-items:center;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.sp-row.h{font-size:.8rem;font-weight:800}.sp-row.h span:first-child{display:none}
+.sp-c{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--glass-line,var(--line));font-weight:700;font-size:.92rem;min-height:46px}
+.sp-c b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-c em{font-style:normal;font-size:.72rem;font-weight:900;padding:2px 7px;border-radius:99px;flex:none}
+.sp-c.p10 em{background:rgba(91,227,125,.18);color:#5be37d}.sp-c.p5 em{background:rgba(243,198,79,.18);color:#e0ad2c}.sp-c.p0 em{background:rgba(229,57,53,.18);color:#ff8a80}
+.sp-c.p0 b{text-decoration:line-through;opacity:.6}.sp-c.empty b{color:var(--muted);font-weight:500}
+.sp-c.s1{border-color:rgba(224,173,44,.4)}.sp-c.s2{border-color:rgba(74,163,255,.4)}
+.sp-c .dic{flex:none;font-size:.62rem;font-weight:800;color:#5be37d;opacity:.8}
+.sp-vote{display:flex;gap:4px;flex:none}.sp-vote button{width:30px;height:30px;border-radius:10px;border:1px solid var(--glass-line,var(--line));background:rgba(255,255,255,.06);color:var(--ink);font-weight:900;cursor:pointer}
+.sp-vote .y.on{background:#2fbf63;border-color:#2fbf63;color:#fff}.sp-vote .n.on{background:#e53935;border-color:#e53935;color:#fff}
+.sp-vote button:disabled{opacity:.35;cursor:default}
+.sp-tot{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:820px;padding:12px 16px;border-radius:18px;background:var(--glass,var(--panel));border:1px solid var(--glass-line,var(--line));font-weight:800}
+.sp-tot .s1{color:#e0ad2c}.sp-tot .s2{color:#4aa3ff}.sp-tot small{font-size:.78rem;color:var(--muted);font-weight:600;text-align:center}
+.sp-hint{font-size:.78rem;color:var(--muted);text-align:center}
+.sp-hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.sp-hist span{padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--glass,var(--panel));border:1px solid var(--glass-line,var(--line))}
+.ic-stop{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#1b1405;background:radial-gradient(circle at 30% 25%,#fff3c4,#f3c64f 55%,#b8860b);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.g-stop{--tint:rgba(255,90,79,.26);--tint-2:linear-gradient(145deg,#e0453b,#7a1610)}
+:root[data-theme="light"] .sp-f,:root[data-theme="light"] .sp-c{background:rgba(255,255,255,.7)}
+:root[data-theme="light"] .sp-ring span{background:#fff}
+@media (min-width:900px){
+  #t-stop{max-width:none}
+  #t-stop .sp-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #t-stop .sp-row{grid-template-columns:130px minmax(0,1fr) minmax(0,1fr)}
+  #t-stop .sp-row .cat{grid-column:auto}#t-stop .sp-row.h span:first-child{display:block}
+}
 /* ---------- caça-palavras ---------- */
 #t-caca{gap:10px}
 .cc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:460px}
@@ -560,7 +620,7 @@ input,textarea,select{font-size:max(16px,1em)}
     <button class="link" id="btn-continue" hidden></button>
   </div>
   <div class="home-actions"><button class="pill-btn" id="btn-solo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Jogar sozinho</span></button><button class="pill-btn" id="btn-install" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Instalar app</span></button></div>
-  <p class="muted small" style="opacity:.5;margin-top:6px">versão 28</p>
+  <p class="muted small" style="opacity:.5;margin-top:6px">versão 29</p>
 </main>
 
 <!-- Sala aberta, aguardando o amigo -->
@@ -637,6 +697,11 @@ input,textarea,select{font-size:max(16px,1em)}
       <div class="forca-wrap" id="u-end"></div>
     </main>
 
+    <main class="mini" id="t-stop" hidden>
+      <div class="mini-head"><div class="who"><span class="dot opp-dot"></span><span class="opp-name">Amigo</span><span class="muted small opp-status"></span></div><span class="muted small" id="stop-round"></span></div>
+      <div class="sp-top"><div class="sp-letter" id="stop-letter">?</div><div class="sp-info" id="stop-info"></div><div class="sp-timer" id="stop-timer"></div></div>
+      <div id="stop-body"></div>
+    </main>
     <main class="mini" id="t-caca" hidden>
       <div class="mini-head cc-online"><div class="who"><span class="dot opp-dot"></span><span class="opp-name">Amigo</span><span class="muted small opp-status"></span></div><span class="muted small" id="caca-round"></span></div>
       <div class="cc-head"><div class="cc-tema" id="caca-tema"></div><div class="cc-pts" id="caca-pts"></div></div>
@@ -1302,6 +1367,97 @@ const Caca = (() => {
   return { TEMAS, LEVELS, create, find, quit, next, view };
 })();
 
+/* =====================================================================
+   STOP (adedonha) para dois: letra sorteada, os dois preenchem ao mesmo
+   tempo, quem terminar aperta STOP, cada um confere as respostas do outro.
+   ===================================================================== */
+const Stop = (() => {
+  const CATS = ['Nome', 'Cidade', 'Animal', 'Fruta', 'Cor', 'Objeto', 'Profissão', 'Marca'];
+  const LETRAS = 'ABCDEFGHIJLMNOPRSTUV';
+  const ROUNDS = 5, FILL_MS = 120000, STOP_MS = 3000;
+  const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const pickLetter = (used) => { const free = [...LETRAS].filter((l) => !used.includes(l)); return free[Math.floor(Math.random() * free.length)]; };
+  const empty = () => Array(CATS.length).fill('');
+  function newRound(s) {
+    s.letter = pickLetter(s.used); s.used.push(s.letter);
+    s.phase = 'fill'; s.answers = { 1: empty(), 2: empty() }; s.stopBy = null; s.lockAt = null;
+    s.deadline = Date.now() + FILL_MS; s.votes = null; s.ready = { 1: false, 2: false };
+  }
+  function create(scores = newScores(), round = 1) {
+    const s = { round, rnd: 1, used: [], totals: { 1: 0, 2: 0 }, rounds: [], status: 'playing', winner: null, scores: { ...scores }, cats: CATS };
+    newRound(s); return s;
+  }
+  const valid = (s, ans) => { const n = norm(ans); return n.length >= 2 && n[0] === s.letter; };
+  function setAnswers(prev, seat, a) {
+    if (prev.status !== 'playing' || prev.phase !== 'fill' || !Array.isArray(a)) return prev;
+    const s = structuredClone(prev);
+    s.answers[seat] = CATS.map((_, i) => String(a[i] ?? '').slice(0, 30));
+    return s;
+  }
+  function pressStop(prev, seat, a) {
+    if (prev.status !== 'playing' || prev.phase !== 'fill') throw new GameError('A rodada já foi encerrada.');
+    let s = a ? setAnswers(prev, seat, a) : structuredClone(prev);
+    if (s.stopBy) return s;
+    if (s.answers[seat].some((x) => !norm(x))) throw new GameError('Preencha todas as categorias para apertar STOP.');
+    s.stopBy = seat; s.lockAt = Date.now() + STOP_MS;
+    return s;
+  }
+  const due = (s) => s.status === 'playing' && s.phase === 'fill' && Date.now() >= (s.lockAt || s.deadline);
+  function lock(prev) {
+    const s = structuredClone(prev);
+    s.phase = 'check'; s.lockAt = null;
+    // votes[juiz][i] = o juiz aceita a resposta i do outro? Inválidas já vêm recusadas.
+    s.votes = { 1: CATS.map((_, i) => valid(s, s.answers[2][i])), 2: CATS.map((_, i) => valid(s, s.answers[1][i])) };
+    return s;
+  }
+  function vote(prev, seat, i, ok) {
+    if (prev.phase !== 'check') throw new GameError('Agora não é hora de conferir.');
+    if (!Number.isInteger(i) || i < 0 || i >= CATS.length) throw new GameError('Categoria inválida.');
+    const op = otherSeat(seat);
+    if (ok && !valid(prev, prev.answers[op][i])) throw new GameError(`Essa resposta não começa com ${prev.letter}.`);
+    const s = structuredClone(prev);
+    s.votes[seat][i] = !!ok; s.ready = { 1: false, 2: false }; // mudou a conferência: os dois confirmam de novo
+    return s;
+  }
+  /** Pontos de cada categoria: 10 só sua, 5 os dois iguais, 0 em branco ou recusada. */
+  function points(s) {
+    const pts = { 1: [], 2: [] };
+    for (const seat of [1, 2]) {
+      const op = otherSeat(seat);
+      CATS.forEach((_, i) => {
+        const ok = s.votes[op][i] && valid(s, s.answers[seat][i]);
+        const same = ok && s.votes[seat][i] && norm(s.answers[seat][i]) === norm(s.answers[op][i]);
+        pts[seat].push(!ok ? 0 : same ? 5 : 10);
+      });
+    }
+    return pts;
+  }
+  function ready(prev, seat) {
+    if (prev.phase !== 'check') throw new GameError('Agora não é hora de conferir.');
+    const s = structuredClone(prev);
+    s.ready[seat] = true;
+    if (!(s.ready[1] && s.ready[2])) return s;
+    const p = points(s), sum = (a) => a.reduce((x, y) => x + y, 0);
+    s.rounds.push({ letter: s.letter, 1: sum(p[1]), 2: sum(p[2]) });
+    s.totals[1] += sum(p[1]); s.totals[2] += sum(p[2]);
+    if (s.rnd >= ROUNDS) {
+      s.phase = 'done'; s.status = 'finished';
+      s.winner = s.totals[1] === s.totals[2] ? null : s.totals[1] > s.totals[2] ? 1 : 2;
+      if (s.winner) s.scores[s.winner]++; else s.scores.draws++;
+    } else { s.rnd++; newRound(s); }
+    return s;
+  }
+  const next = (s) => create(s.scores, s.round + 1);
+  /** Enquanto preenchem, cada um recebe só as próprias respostas (e quantas o outro já preencheu). */
+  function view(s, seat) {
+    const v = { ...s, now: Date.now(), progress: { 1: s.answers[1].filter((x) => norm(x)).length, 2: s.answers[2].filter((x) => norm(x)).length } };
+    if (s.phase === 'fill') v.answers = { [seat]: s.answers[seat] };
+    else v.points = s.votes ? points(s) : null;
+    return v;
+  }
+  return { CATS, ROUNDS, norm, valid, create, setAnswers, pressStop, due, lock, vote, ready, next, view, points };
+})();
+
 const GAMES = {
   domino: { title: 'Dominó', desc: 'O clássico, com compra' },
   velha:  { title: 'Jogo da Velha', desc: 'Rápido: 3 em linha' },
@@ -1311,8 +1467,9 @@ const GAMES = {
   paciencia: { title: 'Paciência', desc: 'Organize o baralho por naipe' },
   pontos: { title: 'Pontinhos', desc: 'Feche quadrados e ganhe pontos' },
   caca: { title: 'Caça-palavras', desc: 'Quem achar mais palavras vence' },
+  stop: { title: 'Stop', desc: 'Adedonha: letra sorteada, quem completa primeiro' },
 };
-const ONLINE_GAMES = ['domino', 'caca', 'ultima', 'pontos', 'velha', 'ligue4', 'forca'];
+const ONLINE_GAMES = ['domino', 'caca', 'stop', 'ultima', 'pontos', 'velha', 'ligue4', 'forca'];
 const SOLO_GAMES = ['domino', 'paciencia', 'caca'];
 
 /* =====================================================================
@@ -1488,7 +1645,7 @@ function onHostConn(conn) {
   });
   conn.on('close', () => { if (conn === app.conn) { app.conn = null; app.lastSeen = 0; render(); } });
 }
-const ACTIONS = ['pontos', 'u-play', 'u-draw', 'u-pass', 'u-call', 'u-catch', 'series', 'pick', 'exit', 'play', 'draw', 'pass', 'next', 'velha', 'ligue4', 'forca-word', 'forca-guess', 'caca', 'caca-cfg', 'caca-quit'];
+const ACTIONS = ['pontos', 'u-play', 'u-draw', 'u-pass', 'u-call', 'u-catch', 'series', 'pick', 'exit', 'play', 'draw', 'pass', 'next', 'velha', 'ligue4', 'forca-word', 'forca-guess', 'caca', 'caca-cfg', 'caca-quit', 'stop-ans', 'stop-stop', 'stop-vote', 'stop-ready'];
 const BESTS = [0, 3, 5, 7];
 function gameState(g) { return g === 'domino' ? app.full : app.S[g]; }
 function isFinished(g) { const st = gameState(g); return !!st && (g === 'domino' ? st.roundStatus : st.status) === 'finished'; }
@@ -1516,6 +1673,7 @@ function hostApply(seat, msg) {
       if (msg.game === 'velha' && !S.velha) S.velha = Velha.create();
       if (msg.game === 'ligue4' && !S.ligue4) S.ligue4 = Ligue4.create();
       if (msg.game === 'forca' && !S.forca) S.forca = Forca.create();
+      if (msg.game === 'stop' && !S.stop) S.stop = Stop.create();
       if (msg.game === 'caca' && !S.caca) S.caca = Caca.create(undefined, 1, S.cacaCfg || { level: 'dificil', tema: 'random' });
     } else if (msg.t === 'series') {
       if (!GAMES[scr]) throw new GameError('Abra um jogo para começar uma série.');
@@ -1550,7 +1708,14 @@ function hostApply(seat, msg) {
         const q = Caca.quit(st, seat, app.role === 'solo'); S.caca = q; recordSeries('caca'); // troca no meio = desistência
         S.cacaCfg = cfg; S.caca = Caca.create(q.scores, q.round + 1, cfg); S.caca.ff = { by: seat, id: q.t0, level: cfg.level };
       } else { S.cacaCfg = cfg; S.caca = Caca.create(st.scores, st.round, cfg); }
-    } else if (msg.t === 'caca-quit') { need('caca'); S.caca = Caca.quit(S.caca, seat, app.role === 'solo'); }
+    } else if (msg.t === 'stop-ans') { need('stop'); S.stop = Stop.setAnswers(S.stop, seat, msg.a); }
+    else if (msg.t === 'stop-stop') {
+      need('stop'); const had = S.stop.stopBy; S.stop = Stop.pressStop(S.stop, seat, msg.a);
+      if (!had && S.stop.stopBy) { const text = `${nameOf(seat)} apertou STOP! Você tem 3 segundos.`; if (seat === 2) toast(text); else app.conn?.send({ t: 'notice', text }); }
+    } else if (msg.t === 'stop-lock') { need('stop'); if (Stop.due(S.stop)) S.stop = Stop.lock(S.stop); else return; }
+    else if (msg.t === 'stop-vote') { need('stop'); S.stop = Stop.vote(S.stop, seat, Number(msg.i), !!msg.ok); }
+    else if (msg.t === 'stop-ready') { need('stop'); S.stop = Stop.ready(S.stop, seat); }
+    else if (msg.t === 'caca-quit') { need('caca'); S.caca = Caca.quit(S.caca, seat, app.role === 'solo'); }
     else if (msg.t === 'pontos') { need('pontos'); S.pontos = Pontos.move(S.pontos, seat, msg.kind, Number(msg.i)); }
     else if (msg.t === 'u-play') { need('ultima'); S.ultima = Ultima.play(S.ultima, seat, String(msg.card), msg.color); }
     else if (msg.t === 'u-draw') { need('ultima'); S.ultima = Ultima.draw(S.ultima, seat); }
@@ -1564,6 +1729,7 @@ function hostApply(seat, msg) {
       else if (scr === 'velha') { if (S.velha.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.velha = Velha.next(S.velha); }
       else if (scr === 'ligue4') { if (S.ligue4.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.ligue4 = Ligue4.next(S.ligue4); }
       else if (scr === 'forca') { if (S.forca.status !== 'finished') throw new GameError('A rodada ainda não terminou.'); S.forca = Forca.next(S.forca); }
+      else if (scr === 'stop') { if (S.stop.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.stop = Stop.next(S.stop); }
       else if (scr === 'caca') { if (S.caca.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.caca = Caca.next(S.caca, S.cacaCfg); }
       else if (scr === 'pontos') { if (S.pontos.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.pontos = Pontos.next(S.pontos); }
       else if (scr === 'ultima') { if (S.ultima.status !== 'finished') throw new GameError('A rodada ainda não terminou.'); S.ultima = Ultima.next(S.ultima); }
@@ -1583,7 +1749,7 @@ function genView(seat) {
   const S = app.S;
   return { screen: S.screen, velha: S.velha, ligue4: S.ligue4, forca: S.forca ? Forca.view(S.forca, seat) : null,
     ultima: S.ultima ? Ultima.view(S.ultima, seat) : null, pontos: S.pontos, series: S.series,
-    caca: S.caca ? Caca.view(S.caca) : null, cacaBest: app.role === 'solo' ? S.cacaBest || {} : null,
+    caca: S.caca ? Caca.view(S.caca) : null, stop: S.stop ? Stop.view(S.stop, seat) : null, cacaBest: app.role === 'solo' ? S.cacaBest || {} : null,
     paciencia: app.role === 'solo' ? S.paciencia : null, pacStats: app.role === 'solo' ? S.pacStats : null };
 }
 const peekOk = (r) => app.full && app.full.roundStatus === 'playing' && r === app.full.round;
@@ -1987,7 +2153,7 @@ function enterGame() {
   setChat(!solo && innerWidth >= 900);
   render();
 }
-const SCREENS = ['menu', 'domino', 'velha', 'ligue4', 'forca', 'ultima', 'paciencia', 'pontos', 'caca'];
+const SCREENS = ['menu', 'domino', 'velha', 'ligue4', 'forca', 'ultima', 'paciencia', 'pontos', 'caca', 'stop'];
 function scoreLine(sc) {
   const me = app.mySeat, op = otherSeat(me);
   return `${esc(nameOf(me))} <b>${sc[me]}</b> <span class="muted">×</span> <b>${sc[op]}</b> ${esc(nameOf(op))}` +
@@ -2024,6 +2190,7 @@ function render() {
   else if (scr === 'pontos') renderPontos();
   else if (scr === 'paciencia') renderPac();
   else if (scr === 'caca') renderCaca();
+  else if (scr === 'stop') renderStop();
 }
 function isMyTurn(scr) {
   const me = app.mySeat, G = app.G;
@@ -2031,6 +2198,7 @@ function isMyTurn(scr) {
   const st = G?.[scr]; if (!st) return false;
   if (scr === 'forca') return (st.status === 'choosing' && st.setter === me) || (st.status === 'guessing' && st.setter !== me);
   if (scr === 'paciencia' || scr === 'caca') return false;
+  if (scr === 'stop') return st.status === 'playing' && st.phase === 'check' && !st.ready[me];
   return st.status === 'playing' && st.turn === me;
 }
 const seriesOf = (scr) => app.G?.series?.[scr] || { best: 0, w: { 1: 0, 2: 0 }, champion: null };
@@ -2145,6 +2313,7 @@ function renderMenu() {
     ligue4: '<span class="ic-l4"><i style="background:var(--accent)"></i><i style="background:#e53935"></i><i style="background:var(--accent)"></i><i style="background:#e53935"></i></span>',
     forca: '<span class="ic-forca">A_O_</span>',
     ultima: '<span class="ic-uno" style="display:flex;gap:3px"><span class="uc r">7</span><span class="uc b">⊘</span><span class="uc w"><span class="wheel"></span></span></span>',
+    stop: '<span class="ic-stop">A</span>',
     caca: '<span class="ic-caca"><i>C</i><i class="on">A</i><i>Ç</i><i>P</i><i class="on">A</i><i>L</i><i>V</i><i>R</i><i class="on">A</i></span>',
     pontos: '<span class="ic-pts">' + Array.from({ length: 9 }, (_, i) => `<i style="width:10px;height:10px;border-radius:50%;background:${[0, 1, 3, 4].includes(i) ? 'var(--accent)' : '#f2efe4'}"></i>`).join('') + '</span>',
     paciencia: '<span style="--cw:30px;position:relative;width:64px;height:44px"><span class="pc" style="left:0;transform:rotate(-8deg)"><span class="tl">A♠</span></span><span class="pc red" style="left:22px;transform:rotate(6deg)"><span class="tl">K♥</span></span></span>',
@@ -2165,6 +2334,7 @@ function renderMenu() {
       : k === 'paciencia' ? st && st.status === 'playing' && st.moves > 0
       : k === 'pontos' ? st && st.status === 'playing' && (st.h.some(Boolean) || st.v.some(Boolean))
       : k === 'caca' ? st && st.status === 'playing' && st.words.some((w) => w.by)
+      : k === 'stop' ? st && st.status === 'playing' && (st.rnd > 1 || st.phase !== 'fill' || st.progress[app.mySeat] > 0)
       : st && st.status === 'playing' && (st.board || st.grid).some(Boolean);
     const desc = k === 'domino' && solo ? 'Contra o Bot-Kelvin' : k === 'caca' && solo ? 'Ache tudo contra o relógio' : g.desc;
     const extra = k === 'paciencia' && G.pacStats?.played ? `<span class="s">Vitórias: ${G.pacStats.won} de ${G.pacStats.played}</span>` : '';
@@ -2344,6 +2514,107 @@ function renderUltima() {
 }
 
 /* ---------- Pontinhos ---------- */
+/* ---------- Stop ---------- */
+const STOP_DIC = (() => { const m = { 'Animal': 'animais', 'Fruta': 'frutas', 'Cidade': 'cidades', 'Profissão': 'profissoes', 'Cor': 'cores', 'Objeto': 'casa' }, d = {};
+  for (const [c, t] of Object.entries(m)) d[c] = new Set(Caca.TEMAS[t].p.split(' ')); return d; })();
+const stopDraft = { key: null, a: [], timer: null };
+function stopSend(msg) { if (app.role === 'host' || app.role === 'solo') hostApply(1, msg); else app.conn?.send(msg); }
+function stopFlush() { clearTimeout(stopDraft.timer); stopDraft.timer = null; stopSend({ t: 'stop-ans', a: stopDraft.a.slice() }); }
+function stopLeft(st) { const skew = st.now ? st.now - (app.stopRecvAt || Date.now()) : 0; return (st.lockAt || st.deadline) - (Date.now() + skew); }
+function renderStopTimer() {
+  const st = app.G?.stop; if (!st || app.G.screen !== 'stop') return;
+  const el = $('stop-timer');
+  if (st.phase !== 'fill') { el.innerHTML = ''; return; }
+  const left = Math.max(0, stopLeft(st)), total = st.lockAt ? 3000 : 120000, pct = Math.min(100, left / total * 100);
+  const t = Math.ceil(left / 1000), txt = st.lockAt ? String(t) : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  el.innerHTML = `<div class="sp-ring${st.lockAt || left < 15000 ? ' hot' : ''}" style="background:conic-gradient(${st.lockAt ? '#ff6b5f' : '#f3c64f'} 0 ${pct}%,rgba(255,255,255,.1) 0)"><span>${txt}</span></div><small>${st.lockAt ? 'STOP!' : 'restam'}</small>`;
+  const cnt = $('stop-count'); if (cnt) cnt.innerHTML = `${t}<small>${esc(nameOf(st.stopBy))} apertou STOP!</small>`;
+}
+function renderStop() {
+  const st = app.G.stop; if (!st) return;
+  const me = app.mySeat, op = otherSeat(me), C = Stop.CATS, body = $('stop-body');
+  if (app.stopLastNow !== st.now) { app.stopLastNow = st.now; app.stopRecvAt = Date.now(); }
+  $('stop-round').textContent = `Partida ${st.round}`;
+  const L = $('stop-letter'); if (L.textContent !== st.letter) { L.textContent = st.letter; L.classList.remove('spin'); void L.offsetWidth; L.classList.add('spin'); }
+  const key = `${st.round}:${st.rnd}`;
+  if (st.status === 'finished') {
+    $('stop-info').innerHTML = `<b>Fim da partida</b><small>${Stop.ROUNDS} rodadas</small>`;
+    $('stop-timer').innerHTML = '';
+    if (body.dataset.key === 'end:' + st.round) return;
+    body.dataset.key = 'end:' + st.round;
+    body.innerHTML = `<div class="turn${st.winner === me ? ' mine' : ''}" style="width:100%;max-width:820px"><strong>${endTitle('stop', st)}</strong><span class="muted small">${st.totals[me]} × ${st.totals[op]} pontos</span></div>
+      <div class="sp-tot"><span class="s${me}">Você ${st.totals[me]}</span><small>total</small><span class="s${op}">${esc(nameOf(op))} ${st.totals[op]}</span></div>
+      <div class="sp-hist">${st.rounds.map((r) => `<span>${r.letter}: ${r[me]} × ${r[op]}</span>`).join('')}</div>
+      <div class="row" id="stop-after"></div>`;
+    afterButtons($('stop-after'), true, 'stop');
+    return;
+  }
+  if (st.phase === 'fill') {
+    const mine = st.answers[me] || [];
+    if (stopDraft.key !== key) { stopDraft.key = key; stopDraft.a = C.map((_, i) => mine[i] || ''); }
+    const locked = !!st.stopBy;
+    if (locked && st.stopBy !== me && stopDraft.timer && app.role === 'guest') stopFlush(); // manda o que já escreveu antes de travar
+    $('stop-info').innerHTML = `<b>Rodada ${st.rnd} de ${Stop.ROUNDS}</b><small>Tudo com a letra ${st.letter}</small>`;
+    if (body.dataset.key !== 'fill:' + key) {
+      body.dataset.key = 'fill:' + key;
+      body.innerHTML = `<div class="sp-opp"><b>${esc(nameOf(op))}</b><div class="sp-bar"><i id="stop-bar"></i></div><span id="stop-prog"></span></div>
+        <div class="sp-form">${C.map((c, i) => `<div class="sp-f" data-i="${i}"><label for="sp-${i}">${c}</label><input id="sp-${i}" data-i="${i}" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Com ${st.letter}…" value="${esc(stopDraft.a[i])}"><span class="mk"></span></div>`).join('')}</div>
+        <div id="stop-action" style="width:100%;display:flex;justify-content:center"></div>`;
+    }
+    body.querySelectorAll('.sp-f').forEach((f) => {
+      const i = Number(f.dataset.i), v = stopDraft.a[i], n = Stop.norm(v);
+      f.classList.toggle('ok', !!n && Stop.valid(st, v)); f.classList.toggle('bad', !!n && !Stop.valid(st, v));
+      f.querySelector('.mk').textContent = !n ? '' : Stop.valid(st, v) ? '✓' : `não começa com ${st.letter}`;
+      f.querySelector('input').disabled = locked && st.stopBy === me;
+    });
+    $('stop-bar').style.width = (st.progress[op] / C.length * 100) + '%';
+    $('stop-prog').textContent = `${st.progress[op]} de ${C.length}`;
+    const full = stopDraft.a.every((x) => Stop.norm(x));
+    const actHTML = locked ? (st.stopBy === me ? `<div class="sp-hint">Você apertou STOP. ${esc(nameOf(op))} tem 3 segundos…</div>` : `<div class="sp-count" id="stop-count"></div>`)
+      : `<button class="sp-stop" id="stop-btn" ${full ? '' : 'disabled'}>STOP!<small>${full ? 'o outro terá 3 segundos' : 'preencha tudo para apertar'}</small></button>`;
+    if (app.stopActHTML !== actHTML || !$('stop-action').firstChild) { app.stopActHTML = actHTML; $('stop-action').innerHTML = actHTML; }
+    renderStopTimer();
+    return;
+  }
+  // conferência
+  const pts = st.points, sum = (a) => a.reduce((x, y) => x + y, 0);
+  $('stop-info').innerHTML = `<b>Rodada ${st.rnd} de ${Stop.ROUNDS}</b><small>Confira as respostas de ${esc(nameOf(op))}</small>`;
+  $('stop-timer').innerHTML = '';
+  const cell = (seat, i) => {
+    const a = st.answers[seat][i], p = pts[seat][i], dic = STOP_DIC[C[i]]?.has(Stop.norm(a).replace(/ /g, ''));
+    const vote = seat === op ? `<span class="sp-vote"><button class="y${st.votes[me][i] ? ' on' : ''}" data-vote="${i}" data-ok="1" ${Stop.valid(st, a) ? '' : 'disabled'} aria-label="Aceitar">✓</button><button class="n${st.votes[me][i] ? '' : ' on'}" data-vote="${i}" data-ok="0" aria-label="Recusar">✗</button></span>` : `<em>${p ? '+' + p : '0'}</em>`;
+    return `<div class="sp-c s${seat} p${p}${a ? '' : ' empty'}"><b>${a ? esc(a) : 'em branco'}</b>${dic && seat === op ? '<span class="dic">✓ lista</span>' : ''}${vote}</div>`;
+  };
+  const html = `<div class="sp-tab"><div class="sp-row h"><span></span><span class="s${me}" style="color:${me === 1 ? '#e0ad2c' : '#4aa3ff'}">Você</span><span style="color:${op === 1 ? '#e0ad2c' : '#4aa3ff'}">${esc(nameOf(op))}</span></div>
+    ${C.map((c, i) => `<div class="sp-row"><span class="cat">${c}</span>${cell(me, i)}${cell(op, i)}</div>`).join('')}</div>
+    <div class="sp-tot"><span class="s${me}">Você ${sum(pts[me])}</span><small>nesta rodada<br>total ${st.totals[me] + sum(pts[me])} × ${st.totals[op] + sum(pts[op])}</small><span class="s${op}">${esc(nameOf(op))} ${sum(pts[op])}</span></div>
+    <div class="sp-hint">10 = resposta só sua · 5 = os dois iguais · 0 = em branco ou recusada${st.stopBy ? ` · STOP de ${esc(st.stopBy === me ? 'você' : nameOf(st.stopBy))}` : ''}</div>
+    ${st.ready[me] ? `<div class="sp-hint">Esperando ${esc(nameOf(op))} terminar de conferir…</div>` : `<button class="btn primary" id="stop-ready" style="min-width:230px">${st.rnd >= Stop.ROUNDS ? 'Pronto, ver resultado' : 'Pronto, próxima rodada'}</button>`}
+    ${st.ready[op] && !st.ready[me] ? `<div class="sp-hint">${esc(nameOf(op))} já conferiu.</div>` : ''}`;
+  if (body.dataset.key !== 'check:' + key || app.stopCheckHTML !== html) { body.dataset.key = 'check:' + key; app.stopCheckHTML = html; body.innerHTML = html; }
+}
+$('t-stop').addEventListener('input', (e) => {
+  const inp = e.target.closest('input[data-i]'); if (!inp) return;
+  stopDraft.a[Number(inp.dataset.i)] = inp.value;
+  clearTimeout(stopDraft.timer); stopDraft.timer = setTimeout(stopFlush, 350);
+  if (app.G?.stop) renderStop();
+});
+$('t-stop').addEventListener('keydown', (e) => { // Enter pula para o próximo campo
+  const inp = e.target.closest('input[data-i]'); if (!inp || e.key !== 'Enter') return;
+  e.preventDefault(); const nx = $('sp-' + (Number(inp.dataset.i) + 1)); if (nx) nx.focus(); else inp.blur();
+});
+$('t-stop').addEventListener('focusout', (e) => { if (e.target.closest('input[data-i]') && stopDraft.timer) stopFlush(); });
+$('t-stop').addEventListener('click', (e) => {
+  if (e.target.closest('#stop-btn')) { clearTimeout(stopDraft.timer); stopDraft.timer = null; stopSend({ t: 'stop-stop', a: stopDraft.a.slice() }); }
+  const v = e.target.closest('[data-vote]'); if (v && !v.disabled) stopSend({ t: 'stop-vote', i: Number(v.dataset.vote), ok: v.dataset.ok === '1' });
+  if (e.target.closest('#stop-ready')) stopSend({ t: 'stop-ready' });
+});
+setInterval(() => {
+  renderStopTimer();
+  const st = app.S?.stop; // só o anfitrião encerra a rodada (tempo ou STOP)
+  if (app.role === 'host' && app.S?.screen === 'stop' && st && Stop.due(st)) { if (stopDraft.timer) stopFlush(); hostApply(1, { t: 'stop-lock' }); }
+}, 250);
+
 /* ---------- Caça-palavras ---------- */
 const cacaElapsed = (st) => (st.t1 || Date.now()) - st.t0;
 function ccHL(cls, x, y, dx, dy, L) {
@@ -2867,7 +3138,7 @@ async function keepAwake(on) {
   } catch { wakeLock = null; /* sem suporte ou bateria fraca */ }
 }
 if (isStandalone()) document.documentElement.classList.add('is-app');
-const APP_VERSION = 28;
+const APP_VERSION = 29;
 /** App instalado: ao voltar para ele, confere se há versão nova do site e recarrega (fora de partida). */
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -2959,6 +3230,7 @@ function snapOf(scr) {
   if (scr === 'ultima') return { a: st.top, b: st.counts[1] + st.counts[2], r: st.round, e: end(st) };
   if (scr === 'pontos') return { a: st.h.filter(Boolean).length + st.v.filter(Boolean).length, b: st.boxes.filter(Boolean).length, r: st.round, e: end(st) };
   if (scr === 'velha') return { a: st.board.filter(Boolean).length, r: st.round, e: end(st) };
+  if (scr === 'stop') return { a: st.rnd, b: st.phase, c: st.stopBy || 0, r: st.round, e: end(st) };
   if (scr === 'caca') return { a: st.words.filter((w) => w.by).length, r: st.round + ':' + st.t0, e: end(st) };
   if (scr === 'ligue4') return { a: st.grid.filter(Boolean).length, r: st.round, e: end(st) };
   if (scr === 'forca') return { a: st.guessed.length, b: st.wrong, r: st.round, e: end(st) };
@@ -2975,6 +3247,7 @@ function playSounds(scr) {
   else if (scr === 'pontos') { if (now.b > prev.b) sfx('point'); else if (now.a > prev.a) sfx('tick'); }
   else if (scr === 'velha') { if (now.a > prev.a) sfx('tick'); }
   else if (scr === 'caca') { if (now.a > prev.a) sfx('point'); }
+  else if (scr === 'stop') { if (now.c && !prev.c) { sfx('bad'); vibrate(80); } else if (now.b !== prev.b) sfx(now.b === 'fill' ? 'point' : 'turn'); }
   else if (scr === 'ligue4') { if (now.a > prev.a) sfx('drop'); }
   else if (scr === 'forca') { if (now.b > prev.b) sfx('bad'); else if (now.a > prev.a) sfx('tick'); }
   else if (scr === 'paciencia') { if (now.b > prev.b) sfx('point'); else if (now.a !== prev.a) sfx('card'); }
@@ -3070,7 +3343,7 @@ function renderRank() {
   const list = rows.map((p, i) => `<li><span class="pos">${medal[i] || i + 1}</span><span class="nm">${esc(p.nm)}${p.you ? ' (você)' : ''}<small>${p.v} vitória${p.v === 1 ? '' : 's'} · ${p.d} derrota${p.d === 1 ? '' : 's'}${p.e ? ` · ${p.e} empate${p.e === 1 ? '' : 's'}` : ''}${p.you ? '' : ' contra você'}</small></span><span class="rk-pts">${p.v}</span></li>`).join('');
   const per = {};
   for (const x of h) { const g = (per[x.g] ||= { v: 0, d: 0, e: 0 }); if (x.r === 'ganhou') g.v++; else if (x.r === 'perdeu') g.d++; else g.e++; }
-  const order = ['domino', 'caca', 'ultima', 'pontos', 'velha', 'ligue4', 'forca', 'paciencia'];
+  const order = ['domino', 'caca', 'stop', 'ultima', 'pontos', 'velha', 'ligue4', 'forca', 'paciencia'];
   const table = order.filter((g) => per[g]).map((g) => `<tr><td>${GAMES[g].title}</td><td>${per[g].v + per[g].d + per[g].e}</td><td>${per[g].v}</td><td>${per[g].d}</td></tr>`).join('');
   $('rank-body').innerHTML = `<ul class="rank-list">${list}</ul>
     <p class="muted small" style="margin:0 0 6px">Suas partidas por jogo</p>
