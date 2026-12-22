@@ -361,7 +361,7 @@ input,textarea,select{font-size:max(16px,1em)}
 .cc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:460px}
 .cc-tema{font-weight:800;font-size:1.05rem;text-align:left}.cc-tema small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
 .cc-pts{display:flex;gap:6px;flex:none}.cc-pts span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:.85rem;background:var(--glass,var(--soft));border:1px solid var(--glass-line,var(--line))}
-.cc-pts .me{color:#e0ad2c}.cc-pts .op{color:#4aa3ff}
+.cc-pts .s1{color:#e0ad2c;border-color:rgba(224,173,44,.5)}.cc-pts .s2{color:#4aa3ff;border-color:rgba(74,163,255,.5)}
 .cc-cfg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:460px}
 .cc-cfg select{font:inherit;font-size:16px;padding:6px 10px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:var(--glass-2,var(--soft));color:inherit}
 .cc-cfg select{color-scheme:light dark}
@@ -373,12 +373,12 @@ input,textarea,select{font-size:max(16px,1em)}
 .cc-confirm button.yes{background:#e53935;border-color:#e53935;color:#fff}
 :root[data-theme="light"] .cc-quit{color:#c62828}
 @media (min-width:900px){#t-caca .cc-confirm{grid-column:2;grid-row:4;justify-content:flex-start;text-align:left}}
-.cc-wrap{position:relative;width:min(94vw,460px);aspect-ratio:1;flex:none;border-radius:20px;padding:6px;background:rgba(255,255,255,.94);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-.cc-grid{position:relative;display:grid;width:100%;height:100%;z-index:2}
-.cc-grid span{display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
+.cc-wrap{position:relative;width:min(94vw,460px);flex:none;border-radius:20px;padding:6px;background:rgba(255,255,255,.94);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.cc-grid{position:relative;display:grid;width:100%;z-index:2;overflow:hidden}
+.cc-grid span{min-width:0;min-height:0;line-height:1;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
 .cc-hl{position:absolute;z-index:1;border-radius:999px;pointer-events:none}
-.cc-hl.me{background:rgba(243,198,79,.55);box-shadow:inset 0 0 0 2px rgba(200,150,20,.7)}
-.cc-hl.op{background:rgba(90,170,255,.45);box-shadow:inset 0 0 0 2px rgba(40,120,220,.6)}
+.cc-hl.s1{background:rgba(243,198,79,.55);box-shadow:inset 0 0 0 2px rgba(200,150,20,.7)}
+.cc-hl.s2{background:rgba(90,170,255,.45);box-shadow:inset 0 0 0 2px rgba(40,120,220,.6)}
 .cc-hl.drag{background:rgba(40,200,110,.35);box-shadow:inset 0 0 0 2px #28c86e}
 .cc-hl.miss{background:rgba(230,60,60,.3);box-shadow:inset 0 0 0 2px #e53935;transition:opacity .4s}
 .cc-hl.new{animation:ccpop .45s ease}
@@ -386,8 +386,8 @@ input,textarea,select{font-size:max(16px,1em)}
 .cc-side{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:460px}
 .cc-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
 .cc-list span{padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.04em;background:var(--glass,var(--soft));border:1px solid var(--glass-line,var(--line))}
-.cc-list span.me{text-decoration:line-through;color:#e0ad2c;border-color:rgba(224,173,44,.5)}
-.cc-list span.op{text-decoration:line-through;color:#4aa3ff;border-color:rgba(74,163,255,.5)}
+.cc-list span.s1{text-decoration:line-through;color:#e0ad2c;border-color:rgba(224,173,44,.5)}
+.cc-list span.s2{text-decoration:line-through;color:#4aa3ff;border-color:rgba(74,163,255,.5)}
 .cc-list span.hid{color:var(--muted)}.cc-list span.hid i{font-style:normal;font-size:.42rem;letter-spacing:1px;vertical-align:middle;opacity:.8}
 .cc-list span.left{opacity:.55;text-decoration:none}
 .cc-tip{font-size:.8rem;color:var(--muted);text-align:center}
@@ -560,7 +560,7 @@ input,textarea,select{font-size:max(16px,1em)}
     <button class="link" id="btn-continue" hidden></button>
   </div>
   <div class="home-actions"><button class="pill-btn" id="btn-solo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Jogar sozinho</span></button><button class="pill-btn" id="btn-install" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Instalar app</span></button></div>
-  <p class="muted small" style="opacity:.5;margin-top:6px">versão 26</p>
+  <p class="muted small" style="opacity:.5;margin-top:6px">versão 27</p>
 </main>
 
 <!-- Sala aberta, aguardando o amigo -->
@@ -2360,8 +2360,8 @@ function renderCaca() {
   $('t-caca').querySelector('.cc-online').hidden = solo;
   $('caca-round').textContent = `Partida ${st.round}`;
   $('caca-tema').innerHTML = `${tema.ic} ${esc(tema.nome)}<small>${lv.nome} · ${st.n}×${st.n} · ${st.words.length} palavras</small>`;
-  $('caca-pts').innerHTML = solo ? `<span class="me">${st.points[1]} de ${st.words.length}</span>`
-    : `<span class="me">Você ${st.points[me]}</span><span class="op">${esc(nameOf(op))} ${st.points[op]}</span>`;
+  $('caca-pts').innerHTML = solo ? `<span class="s1">${st.points[1]} de ${st.words.length}</span>`
+    : `<span class="s${me}">Você ${st.points[me]}</span><span class="s${op}">${esc(nameOf(op))} ${st.points[op]}</span>`;
   const cfg = st.cfg;
   $('caca-cfg').innerHTML =
     `<select id="caca-level" aria-label="Nível">${Object.entries(Caca.LEVELS).map(([k, l]) => `<option value="${k}" ${k === cfg.level ? 'selected' : ''}>${l.nome}</option>`).join('')}</select>` +
@@ -2387,16 +2387,17 @@ function renderCaca() {
     g.style.gridTemplateColumns = `repeat(${st.n},1fr)`;
     g.innerHTML = [...st.grid].map((c) => `<span>${c}</span>`).join('');
   }
-  g.style.fontSize = (g.clientWidth / st.n * 0.52) + 'px';
+  const side = g.clientWidth; g.style.height = side + 'px'; g.style.gridTemplateRows = `repeat(${st.n},1fr)`;
+  g.style.fontSize = (side / st.n * 0.52) + 'px';
   g.querySelectorAll('.cc-hl:not(.drag)').forEach((e) => e.remove());
   for (const p of st.words) {
     if (!p.by && !(done && p.x != null)) continue;
-    const e = ccHL(p.by ? (p.by === me ? 'me' : 'op') : 'miss', p.x, p.y, p.dx, p.dy, p.w.length);
+    const e = ccHL(p.by ? 's' + p.by : 'miss', p.x, p.y, p.dx, p.dy, p.w.length);
     if (p.by && !app.cacaSeen.has(p.w)) { e.classList.add('new'); app.cacaSeen.add(p.w); }
   }
   $('caca-list').innerHTML = st.words.map((p) => {
-    const who = p.by ? (p.by === me ? 'me' : 'op') : '';
-    return `<span class="${who || (p.w ? (done ? 'left' : '') : 'hid')}">${p.w ? p.w : `<i>${'●'.repeat(p.len)}</i> ${p.len}`}</span>`;
+    const who = p.by ? 's' + p.by : '';
+    return `<span class="${who || (p.w ? (done ? 'left' : '') : 'hid')}"${p.by && !solo ? ` title="${esc(p.by === me ? 'Você' : nameOf(p.by))}"` : ''}>${p.w ? p.w : `<i>${'●'.repeat(p.len)}</i> ${p.len}`}</span>`;
   }).join('');
   $('caca-tip').textContent = done ? '' : lv.decoys ? 'Todas as direções, e cuidado com as letras-isca: começos de palavras que não estão na lista.'
     : lv.hide ? 'Palavras em todas as direções, até de trás para frente.' : 'Arraste o dedo da primeira à última letra.';
@@ -2412,8 +2413,8 @@ function renderCaca() {
 }
 const ccDrag = { on: false };
 function ccCell(e) {
-  const r = $('caca-grid').getBoundingClientRect(), n = app.G.caca.n, cl = (v) => Math.max(0, Math.min(n - 1, v));
-  return [cl(Math.floor((e.clientX - r.left) / r.width * n)), cl(Math.floor((e.clientY - r.top) / r.height * n))];
+  const r = $('caca-grid').getBoundingClientRect(), n = app.G.caca.n, cw = r.width / n, cl = (v) => Math.max(0, Math.min(n - 1, v));
+  return [cl(Math.floor((e.clientX - r.left) / cw)), cl(Math.floor((e.clientY - r.top) / cw))];
 }
 function ccLine(a, b) {
   const n = app.G.caca.n, dx = b[0] - a[0], dy = b[1] - a[1];
@@ -2866,7 +2867,7 @@ async function keepAwake(on) {
   } catch { wakeLock = null; /* sem suporte ou bateria fraca */ }
 }
 if (isStandalone()) document.documentElement.classList.add('is-app');
-const APP_VERSION = 26;
+const APP_VERSION = 27;
 /** App instalado: ao voltar para ele, confere se há versão nova do site e recarrega (fora de partida). */
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return;
