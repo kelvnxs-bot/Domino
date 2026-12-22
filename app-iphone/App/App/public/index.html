@@ -356,6 +356,49 @@ input,textarea,select{font-size:max(16px,1em)}
   #t-domino .monte{gap:0}
   .velha{width:min(70vh,330px);height:min(70vh,330px)}
 }
+/* ---------- caça-palavras ---------- */
+#t-caca{gap:10px}
+.cc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:460px}
+.cc-tema{font-weight:800;font-size:1.05rem;text-align:left}.cc-tema small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.cc-pts{display:flex;gap:6px;flex:none}.cc-pts span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:.85rem;background:var(--glass,var(--soft));border:1px solid var(--glass-line,var(--line))}
+.cc-pts .me{color:#e0ad2c}.cc-pts .op{color:#4aa3ff}
+.cc-cfg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:460px}
+.cc-cfg select{font:inherit;font-size:16px;padding:6px 10px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:var(--glass-2,var(--soft));color:inherit}
+.cc-cfg select option{color:#111}
+.cc-wrap{position:relative;width:min(94vw,460px);aspect-ratio:1;flex:none;border-radius:20px;padding:6px;background:rgba(255,255,255,.94);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.cc-grid{position:relative;display:grid;width:100%;height:100%;z-index:2}
+.cc-grid span{display:flex;align-items:center;justify-content:center;font-weight:800;color:#17201c;font-family:ui-rounded,system-ui,sans-serif;pointer-events:none}
+.cc-hl{position:absolute;z-index:1;border-radius:999px;pointer-events:none}
+.cc-hl.me{background:rgba(243,198,79,.55);box-shadow:inset 0 0 0 2px rgba(200,150,20,.7)}
+.cc-hl.op{background:rgba(90,170,255,.45);box-shadow:inset 0 0 0 2px rgba(40,120,220,.6)}
+.cc-hl.drag{background:rgba(40,200,110,.35);box-shadow:inset 0 0 0 2px #28c86e}
+.cc-hl.miss{background:rgba(230,60,60,.3);box-shadow:inset 0 0 0 2px #e53935;transition:opacity .4s}
+.cc-hl.new{animation:ccpop .45s ease}
+@keyframes ccpop{0%{opacity:0;filter:brightness(1.6)}100%{opacity:1}}
+.cc-side{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:460px}
+.cc-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+.cc-list span{padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.04em;background:var(--glass,var(--soft));border:1px solid var(--glass-line,var(--line))}
+.cc-list span.me{text-decoration:line-through;color:#e0ad2c;border-color:rgba(224,173,44,.5)}
+.cc-list span.op{text-decoration:line-through;color:#4aa3ff;border-color:rgba(74,163,255,.5)}
+.cc-list span.hid{color:var(--muted)}.cc-list span.hid i{font-style:normal;font-size:.42rem;letter-spacing:1px;vertical-align:middle;opacity:.8}
+.cc-list span.left{opacity:.55;text-decoration:none}
+.cc-tip{font-size:.8rem;color:var(--muted);text-align:center}
+.ic-caca{display:grid;grid-template-columns:repeat(3,14px);gap:2px}.ic-caca i{font-style:normal;font-size:.7rem;font-weight:900;background:#f2efe4;color:#1b1b1b;border-radius:3px;text-align:center;line-height:14px}.ic-caca i.on{background:var(--accent)}
+@media (min-width:900px){
+  #t-caca{display:grid;grid-template-columns:minmax(0,min(66vh,580px)) 290px;grid-template-rows:auto auto auto 1fr;column-gap:26px;row-gap:12px;align-content:start;align-items:start;justify-content:center;max-width:none}
+  #t-caca .mini-head{grid-column:1 / span 2}
+  #t-caca .cc-head{grid-column:2;grid-row:2;flex-direction:column;align-items:flex-start}
+  #t-caca .cc-cfg{grid-column:2;grid-row:3;justify-content:flex-start}
+  #t-caca .cc-wrap{grid-column:1;grid-row:2 / span 3;width:100%}
+  #t-caca .cc-side{grid-column:2;grid-row:4;align-items:flex-start}
+  #t-caca .cc-list{justify-content:flex-start}#t-caca .cc-tip{text-align:left}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #t-caca{display:grid;grid-template-columns:auto minmax(220px,1fr);column-gap:14px;row-gap:6px;align-content:start;max-width:none;padding-top:6px}
+  #t-caca .mini-head{display:none}
+  #t-caca .cc-wrap{grid-column:1;grid-row:1 / span 3;width:min(calc(100vh - 120px),420px)}
+  #t-caca .cc-head{grid-column:2;grid-row:1}#t-caca .cc-cfg{grid-column:2;grid-row:2}#t-caca .cc-side{grid-column:2;grid-row:3}
+}
 /* ===================== LIQUID GLASS ===================== */
 :root:is([data-look="escuro"],[data-look="colorido"],[data-look="verde"]){--glass:rgba(255,255,255,.07);--glass-2:rgba(255,255,255,.12);--glass-line:rgba(255,255,255,.16);--glass-hi:rgba(255,255,255,.28);--glass-sh:rgba(0,0,0,.35);--blur:blur(22px) saturate(180%)}
 :root:is([data-look="escuro"],[data-look="colorido"],[data-look="verde"]) body{background:var(--look-bg) fixed;background-color:var(--felt-3)}
@@ -425,7 +468,7 @@ input,textarea,select{font-size:max(16px,1em)}
   </div>
   <button class="link" id="btn-solo">🃏 Jogar sozinho</button>
   <button class="link" id="btn-install" hidden style="margin-top:0">📲 Instalar app</button>
-  <p class="muted small" style="opacity:.5;margin-top:6px">versão 21</p>
+  <p class="muted small" style="opacity:.5;margin-top:6px">versão 22</p>
 </main>
 
 <!-- Sala aberta, aguardando o amigo -->
@@ -503,6 +546,13 @@ input,textarea,select{font-size:max(16px,1em)}
       <div class="forca-wrap" id="u-end"></div>
     </main>
 
+    <main class="mini" id="t-caca" hidden>
+      <div class="mini-head cc-online"><div class="who"><span class="dot opp-dot"></span><span class="opp-name">Amigo</span><span class="muted small opp-status"></span></div><span class="muted small" id="caca-round"></span></div>
+      <div class="cc-head"><div class="cc-tema" id="caca-tema"></div><div class="cc-pts" id="caca-pts"></div></div>
+      <div class="cc-cfg" id="caca-cfg"></div>
+      <div class="cc-wrap" id="caca-wrap"><div class="cc-grid" id="caca-grid"></div></div>
+      <div class="cc-side"><div class="turn" id="caca-turn" hidden></div><div class="cc-list" id="caca-list"></div><div class="cc-tip" id="caca-tip"></div><div class="row" id="caca-after"></div></div>
+    </main>
     <main class="mini" id="t-pontos" hidden>
       <div class="mini-head"><div class="who"><span class="dot opp-dot"></span><span class="opp-name">Amigo</span><span class="muted small opp-status"></span></div><span class="muted small" id="pts-round"></span></div>
       <div class="turn" id="pts-turn"></div>
@@ -1062,6 +1112,97 @@ const Pontos = (() => {
   return { N, create, move, next };
 })();
 
+/* =====================================================================
+   CAÇA-PALAVRAS (os dois procuram ao mesmo tempo; quem acha primeiro leva)
+   ===================================================================== */
+const Caca = (() => {
+  const TEMAS = {
+    frutas: { nome: 'Frutas', ic: '🍍', p: 'MANGA CAJU ACEROLA GOIABA PITANGA BANANA UVA KIWI PITOMBA SERIGUELA MANGABA GRAVIOLA CARAMBOLA JABUTICABA MARACUJA TAMARINDO CAJA UMBU PINHA JACA CUPUACU ABACAXI MELANCIA MELAO LARANJA LIMAO MAMAO PERA MACA AMEIXA CEREJA MORANGO AMORA FIGO COCO ACAI BURITI CAQUI ROMA PESSEGO LICHIA TANGERINA' },
+    animais: { nome: 'Animais', ic: '🐾', p: 'GATO CACHORRO CAVALO VACA PORCO GALINHA PATO GANSO COELHO RATO LEAO TIGRE ONCA LOBO RAPOSA URSO MACACO GIRAFA ZEBRA ELEFANTE JACARE COBRA TARTARUGA SAPO PEIXE TUBARAO BALEIA GOLFINHO POLVO CARANGUEJO ARARA PAPAGAIO TUCANO CORUJA AGUIA URUBU CAPIVARA TAMANDUA PREGUICA TATU CAMELO PINGUIM' },
+    cidades: { nome: 'Cidades do Brasil', ic: '🏙️', p: 'RECIFE OLINDA SALVADOR FORTALEZA NATAL MACEIO ARACAJU TERESINA BELEM MANAUS PALMAS GOIANIA BRASILIA CURITIBA SANTOS CAMPINAS NITEROI VITORIA FLORIANOPOLIS JOINVILLE PELOTAS SOBRAL CARUARU PETROLINA GARANHUNS IGARASSU PAULISTA JUAZEIRO CAMPINA ILHEUS MOSSORO ARACATI MARABA SANTAREM MACAPA BOAVISTA CUIABA LONDRINA MARINGA' },
+    futebol: { nome: 'Futebol', ic: '⚽', p: 'GOL BOLA CHUTE PASSE DRIBLE ESCANTEIO PENALTI FALTA CARTAO JUIZ ARBITRO GOLEIRO ZAGUEIRO LATERAL VOLANTE MEIA ATACANTE TECNICO TORCIDA ESTADIO CAMPO TRAVE REDE APITO IMPEDIMENTO CABECADA VOLEIO CAMISA CHUTEIRA TACA CAMPEONATO CLASSICO PLACAR EMPATE VITORIA DERROTA CRAQUE GOLACO ARTILHEIRO' },
+    comidas: { nome: 'Comidas', ic: '🍲', p: 'ARROZ FEIJAO FAROFA CUSCUZ TAPIOCA MACAXEIRA BOLO PUDIM PIZZA LASANHA MACARRAO SOPA SALADA BIFE FRANGO PEIXE CAMARAO FEIJOADA MOQUECA ACARAJE COXINHA PASTEL EMPADA PAMONHA CANJICA BRIGADEIRO QUINDIM PICANHA LINGUICA OMELETE SANDUICHE HAMBURGUER PIPOCA SORVETE BISCOITO TORTA CREPE ESCONDIDINHO' },
+    profissoes: { nome: 'Profissões', ic: '🧰', p: 'MEDICO ENFERMEIRO DENTISTA ADVOGADO JUIZ PROFESSOR ENGENHEIRO ARQUITETO PEDREIRO PINTOR ELETRICISTA ENCANADOR MOTORISTA PILOTO BOMBEIRO POLICIAL SOLDADO COZINHEIRO GARCOM PADEIRO ACOUGUEIRO BARBEIRO CABELEIREIRO JORNALISTA ATOR CANTOR MUSICO FOTOGRAFO VETERINARIO FARMACEUTICO CARTEIRO MECANICO JARDINEIRO PROGRAMADOR DESIGNER VENDEDOR CAIXA' },
+    cores: { nome: 'Cores', ic: '🎨', p: 'AZUL VERDE AMARELO VERMELHO ROXO ROSA LARANJA PRETO BRANCO CINZA MARROM BEGE DOURADO PRATEADO VINHO LILAS VIOLETA CIANO MAGENTA TURQUESA ANIL CARMIM ESCARLATE CREME MARFIM BORDO SALMAO CORAL OCRE GRAFITE CHUMBO OLIVA ESMERALDA SAFIRA RUBI AMBAR' },
+    casa: { nome: 'Objetos da casa', ic: '🛋️', p: 'MESA CADEIRA SOFA CAMA ARMARIO GAVETA ESPELHO TAPETE CORTINA JANELA PORTA LAMPADA ABAJUR TELEVISAO GELADEIRA FOGAO PANELA PRATO COPO GARFO FACA COLHER TOALHA TRAVESSEIRO LENCOL VASSOURA BALDE RODO ESPONJA CHUVEIRO PIA TORNEIRA PRATELEIRA ESTANTE RELOGIO VENTILADOR LIQUIDIFICADOR' },
+    nordeste: { nome: 'Nordeste', ic: '🌵', p: 'FORRO FREVO MARACATU XOTE BAIAO SANFONA ZABUMBA TRIANGULO CORDEL REPENTE SERTAO CAATINGA MANDACARU JANGADA RENDA BARRO VAQUEIRO CANGACO LAMPIAO GONZAGA ARRETADO OXENTE VIXE CUSCUZ BUCHADA SARAPATEL BAIAODEDOIS RAPADURA CARNEDESOL MUNGUNZA TAPIOCA SAOJOAO QUADRILHA FOGUEIRA BALAO PAMONHA CANJICA' },
+    cripto: { nome: 'Cripto', ic: '₿', p: 'BITCOIN SATOSHI BLOCO MINERACAO CARTEIRA CHAVE SEMENTE HALVING ETHEREUM SOLANA TOKEN STABLECOIN EXCHANGE HODL ALTCOIN LIQUIDEZ STAKING DEFI CONTRATO GAS REDE NODE HASH LEDGER COLD WALLET SWAP PONTE ORACULO DAO NFT AIRDROP BALEIA BULL BEAR LIGHTNING TAXA LASTRO' },
+  };
+  const LEVELS = {
+    normal: { nome: 'Normal', n: 10, k: 8, max: 10, dirs: [[1, 0], [0, 1], [1, 1]], hide: false },
+    dificil: { nome: 'Difícil', n: 14, k: 14, max: 12, dirs: [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [-1, -1], [1, -1], [-1, 1]], hide: true },
+    insano: { nome: 'Insano', n: 16, k: 20, max: 14, dirs: [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [-1, -1], [1, -1], [-1, 1]], hide: true, mix: true, decoys: true },
+  };
+  const R = (n) => Math.floor(Math.random() * n);
+  const pick = (a) => a[R(a.length)];
+  const shuffleArr = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function tryPlace(g, n, w, dirs) {
+    for (let t = 0; t < 400; t++) {
+      const [dx, dy] = pick(dirs), L = w.length, x = R(n), y = R(n), ex = x + dx * (L - 1), ey = y + dy * (L - 1);
+      if (ex < 0 || ex >= n || ey < 0 || ey >= n) continue;
+      let ok = true;
+      for (let i = 0; i < L && ok; i++) { const c = g[(y + dy * i) * n + x + dx * i]; if (c && c !== w[i]) ok = false; }
+      if (!ok) continue;
+      for (let i = 0; i < L; i++) g[(y + dy * i) * n + x + dx * i] = w[i];
+      return { x, y, dx, dy };
+    }
+    return null;
+  }
+  function build(level, tema) {
+    const lv = LEVELS[level] || LEVELS.dificil;
+    const temaKey = lv.mix ? 'mix' : TEMAS[tema] ? tema : pick(Object.keys(TEMAS));
+    const pool = temaKey === 'mix' ? Object.values(TEMAS).flatMap((t) => t.p.split(' ')) : TEMAS[temaKey].p.split(' ');
+    const cands = shuffleArr([...new Set(pool)].filter((w) => w.length >= 3 && w.length <= lv.max));
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const n = lv.n, g = Array(n * n).fill(''), words = [];
+      // sorteia as palavras primeiro (tamanhos variados) e encaixa as maiores antes
+      const chosen = [];
+      for (const w of shuffleArr(cands)) { if (chosen.length >= lv.k + 6) break; if (!chosen.some((x) => x.includes(w) || w.includes(x))) chosen.push(w); }
+      for (const w of chosen.slice(0, lv.k).sort((a, b) => b.length - a.length).concat(chosen.slice(lv.k))) {
+        if (words.length >= lv.k) break;
+        if (words.some((x) => x.w.includes(w) || w.includes(x.w))) continue; // evita palavra dentro de outra
+        const p = tryPlace(g, n, w, lv.dirs);
+        if (p) words.push({ w, ...p, by: 0 });
+      }
+      if (words.length < lv.k) continue;
+      if (lv.decoys) for (const w of shuffleArr(pool).slice(0, 14)) tryPlace(g, n, w.slice(0, 3 + R(2)), lv.dirs); // letras-isca
+      const AL = 'AAAAEEEEIIIOOOUUBCCDFGJLLMMNNPRRRSSSTTVZ';
+      for (let i = 0; i < g.length; i++) if (!g[i]) g[i] = AL[R(AL.length)];
+      return { level, tema: temaKey, n, grid: g.join(''), words };
+    }
+    throw new GameError('Não consegui montar a grade. Tente de novo.');
+  }
+  function create(scores = newScores(), round = 1, cfg = { level: 'dificil', tema: 'random' }) {
+    return { ...build(cfg.level, cfg.tema), cfg: { ...cfg }, round, status: 'playing', winner: null, points: { 1: 0, 2: 0 }, scores: { ...scores }, last: null, t0: Date.now(), t1: null };
+  }
+  function find(prev, seat, a, b, solo = false) {
+    if (prev.status !== 'playing') throw new GameError('A partida já terminou.');
+    const n = prev.n, ok = (v) => Array.isArray(v) && v.length === 2 && v.every((k) => Number.isInteger(k) && k >= 0 && k < n);
+    if (!ok(a) || !ok(b)) throw new GameError('Seleção inválida.');
+    const i = prev.words.findIndex((p) => {
+      const ex = p.x + p.dx * (p.w.length - 1), ey = p.y + p.dy * (p.w.length - 1);
+      return (p.x === a[0] && p.y === a[1] && ex === b[0] && ey === b[1]) || (p.x === b[0] && p.y === b[1] && ex === a[0] && ey === a[1]);
+    });
+    if (i < 0) throw new GameError('Não é uma palavra da lista.');
+    if (prev.words[i].by) throw new GameError(`${prev.words[i].w} já foi achada.`);
+    const s = structuredClone(prev);
+    s.words[i].by = seat; s.points[seat]++; s.last = { seat, w: s.words[i].w };
+    if (s.words.every((p) => p.by)) {
+      s.status = 'finished'; s.t1 = Date.now();
+      s.winner = solo ? 1 : s.points[1] === s.points[2] ? null : s.points[1] > s.points[2] ? 1 : 2;
+      if (s.winner) s.scores[s.winner]++; else s.scores.draws++;
+    }
+    return s;
+  }
+  const next = (s, cfg) => create(s.scores, s.round + 1, cfg || s.cfg);
+  /** O que cada um recebe: palavras não achadas ficam sem posição (e sem nome nos níveis difíceis). */
+  function view(s) {
+    const hide = LEVELS[s.level].hide && s.status !== 'finished';
+    return { ...s, words: s.words.map((p) => (p.by || s.status === 'finished' ? p : { len: p.w.length, by: 0, w: hide ? null : p.w })) };
+  }
+  return { TEMAS, LEVELS, create, find, next, view };
+})();
+
 const GAMES = {
   domino: { title: 'Dominó', desc: 'O clássico, com compra' },
   velha:  { title: 'Jogo da Velha', desc: 'Rápido: 3 em linha' },
@@ -1070,9 +1211,10 @@ const GAMES = {
   ultima: { title: 'Última!', desc: 'Cartas coloridas: combine cor ou número' },
   paciencia: { title: 'Paciência', desc: 'Organize o baralho por naipe' },
   pontos: { title: 'Pontinhos', desc: 'Feche quadrados e ganhe pontos' },
+  caca: { title: 'Caça-palavras', desc: 'Quem achar mais palavras vence' },
 };
-const ONLINE_GAMES = ['domino', 'ultima', 'pontos', 'velha', 'ligue4', 'forca'];
-const SOLO_GAMES = ['domino', 'paciencia'];
+const ONLINE_GAMES = ['domino', 'caca', 'ultima', 'pontos', 'velha', 'ligue4', 'forca'];
+const SOLO_GAMES = ['domino', 'paciencia', 'caca'];
 
 /* =====================================================================
    CONEXÃO ENTRE OS DOIS NAVEGADORES (WebRTC via PeerJS)
@@ -1247,7 +1389,7 @@ function onHostConn(conn) {
   });
   conn.on('close', () => { if (conn === app.conn) { app.conn = null; app.lastSeen = 0; render(); } });
 }
-const ACTIONS = ['pontos', 'u-play', 'u-draw', 'u-pass', 'u-call', 'u-catch', 'series', 'pick', 'exit', 'play', 'draw', 'pass', 'next', 'velha', 'ligue4', 'forca-word', 'forca-guess'];
+const ACTIONS = ['pontos', 'u-play', 'u-draw', 'u-pass', 'u-call', 'u-catch', 'series', 'pick', 'exit', 'play', 'draw', 'pass', 'next', 'velha', 'ligue4', 'forca-word', 'forca-guess', 'caca', 'caca-cfg'];
 const BESTS = [0, 3, 5, 7];
 function gameState(g) { return g === 'domino' ? app.full : app.S[g]; }
 function isFinished(g) { const st = gameState(g); return !!st && (g === 'domino' ? st.roundStatus : st.status) === 'finished'; }
@@ -1275,6 +1417,7 @@ function hostApply(seat, msg) {
       if (msg.game === 'velha' && !S.velha) S.velha = Velha.create();
       if (msg.game === 'ligue4' && !S.ligue4) S.ligue4 = Ligue4.create();
       if (msg.game === 'forca' && !S.forca) S.forca = Forca.create();
+      if (msg.game === 'caca' && !S.caca) S.caca = Caca.create(undefined, 1, S.cacaCfg || { level: 'dificil', tema: 'random' });
     } else if (msg.t === 'series') {
       if (!GAMES[scr]) throw new GameError('Abra um jogo para começar uma série.');
       const best = Number(msg.best);
@@ -1293,6 +1436,19 @@ function hostApply(seat, msg) {
     else if (msg.t === 'ligue4') { need('ligue4'); S.ligue4 = Ligue4.drop(S.ligue4, seat, Number(msg.col)); }
     else if (msg.t === 'forca-word') { need('forca'); S.forca = Forca.setWord(S.forca, seat, msg.word, msg.hint); }
     else if (msg.t === 'forca-guess') { need('forca'); S.forca = Forca.guess(S.forca, seat, msg.letter); }
+    else if (msg.t === 'caca') {
+      need('caca'); S.caca = Caca.find(S.caca, seat, msg.a, msg.b, app.role === 'solo');
+      if (app.role === 'solo' && S.caca.status === 'finished') {
+        const t = S.caca.t1 - S.caca.t0, b = (S.cacaBest ||= {});
+        if (!b[S.caca.level] || t < b[S.caca.level]) { b[S.caca.level] = t; S.caca.record = true; }
+      }
+    } else if (msg.t === 'caca-cfg') {
+      need('caca');
+      const cfg = { level: Caca.LEVELS[msg.level] ? msg.level : 'dificil', tema: msg.tema === 'random' || Caca.TEMAS[msg.tema] ? msg.tema : 'random' };
+      const st = S.caca;
+      if (st.status === 'playing' && st.words.some((w) => w.by)) throw new GameError('Termine esta partida para trocar o nível ou o tema.');
+      S.cacaCfg = cfg; S.caca = Caca.create(st.scores, st.round, cfg);
+    }
     else if (msg.t === 'pontos') { need('pontos'); S.pontos = Pontos.move(S.pontos, seat, msg.kind, Number(msg.i)); }
     else if (msg.t === 'u-play') { need('ultima'); S.ultima = Ultima.play(S.ultima, seat, String(msg.card), msg.color); }
     else if (msg.t === 'u-draw') { need('ultima'); S.ultima = Ultima.draw(S.ultima, seat); }
@@ -1306,6 +1462,7 @@ function hostApply(seat, msg) {
       else if (scr === 'velha') { if (S.velha.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.velha = Velha.next(S.velha); }
       else if (scr === 'ligue4') { if (S.ligue4.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.ligue4 = Ligue4.next(S.ligue4); }
       else if (scr === 'forca') { if (S.forca.status !== 'finished') throw new GameError('A rodada ainda não terminou.'); S.forca = Forca.next(S.forca); }
+      else if (scr === 'caca') { if (S.caca.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.caca = Caca.next(S.caca, S.cacaCfg); }
       else if (scr === 'pontos') { if (S.pontos.status !== 'finished') throw new GameError('A partida ainda não terminou.'); S.pontos = Pontos.next(S.pontos); }
       else if (scr === 'ultima') { if (S.ultima.status !== 'finished') throw new GameError('A rodada ainda não terminou.'); S.ultima = Ultima.next(S.ultima); }
     }
@@ -1324,6 +1481,7 @@ function genView(seat) {
   const S = app.S;
   return { screen: S.screen, velha: S.velha, ligue4: S.ligue4, forca: S.forca ? Forca.view(S.forca, seat) : null,
     ultima: S.ultima ? Ultima.view(S.ultima, seat) : null, pontos: S.pontos, series: S.series,
+    caca: S.caca ? Caca.view(S.caca) : null, cacaBest: app.role === 'solo' ? S.cacaBest || {} : null,
     paciencia: app.role === 'solo' ? S.paciencia : null, pacStats: app.role === 'solo' ? S.pacStats : null };
 }
 const peekOk = (r) => app.full && app.full.roundStatus === 'playing' && r === app.full.round;
@@ -1727,7 +1885,7 @@ function enterGame() {
   setChat(!solo && innerWidth >= 900);
   render();
 }
-const SCREENS = ['menu', 'domino', 'velha', 'ligue4', 'forca', 'ultima', 'paciencia', 'pontos'];
+const SCREENS = ['menu', 'domino', 'velha', 'ligue4', 'forca', 'ultima', 'paciencia', 'pontos', 'caca'];
 function scoreLine(sc) {
   const me = app.mySeat, op = otherSeat(me);
   return `${esc(nameOf(me))} <b>${sc[me]}</b> <span class="muted">×</span> <b>${sc[op]}</b> ${esc(nameOf(op))}` +
@@ -1745,9 +1903,10 @@ function render() {
   if (scr !== 'domino') $('result').hidden = true;
   if (scr !== 'ultima') $('u-colors').hidden = true;
   if (scr !== 'paciencia') $('pac-win').hidden = true;
-  const sc = scr === 'domino' ? app.v?.scores : scr === 'menu' || scr === 'paciencia' ? null : G[scr]?.scores;
+  const sc = scr === 'domino' ? app.v?.scores : scr === 'menu' || scr === 'paciencia' || (scr === 'caca' && app.role === 'solo') ? null : G[scr]?.scores;
   $('score').innerHTML = sc ? scoreLine(sc)
-    : scr === 'paciencia' && G.pacStats ? `Vitórias <b>${G.pacStats.won}</b> de ${G.pacStats.played}` : '';
+    : scr === 'paciencia' && G.pacStats ? `Vitórias <b>${G.pacStats.won}</b> de ${G.pacStats.played}`
+    : scr === 'caca' && G.caca ? `⏱ <b id="caca-clock">${fmtTime(cacaElapsed(G.caca))}</b>${G.cacaBest?.[G.caca.level] ? ` <span class="muted small">· recorde ${fmtTime(G.cacaBest[G.caca.level])}</span>` : ''}` : '';
   renderSeriesBar(scr);
   const mine = isMyTurn(scr);
   if (app.updateReady && scr === 'menu') { app.updateReady = false; setTimeout(() => location.reload(), 300); }
@@ -1762,13 +1921,14 @@ function render() {
   else if (scr === 'ultima') renderUltima();
   else if (scr === 'pontos') renderPontos();
   else if (scr === 'paciencia') renderPac();
+  else if (scr === 'caca') renderCaca();
 }
 function isMyTurn(scr) {
   const me = app.mySeat, G = app.G;
   if (scr === 'domino') return app.v?.roundStatus === 'playing' && app.v.turn === me;
   const st = G?.[scr]; if (!st) return false;
   if (scr === 'forca') return (st.status === 'choosing' && st.setter === me) || (st.status === 'guessing' && st.setter !== me);
-  if (scr === 'paciencia') return false;
+  if (scr === 'paciencia' || scr === 'caca') return false;
   return st.status === 'playing' && st.turn === me;
 }
 const seriesOf = (scr) => app.G?.series?.[scr] || { best: 0, w: { 1: 0, 2: 0 }, champion: null };
@@ -1883,6 +2043,7 @@ function renderMenu() {
     ligue4: '<span class="ic-l4"><i style="background:var(--accent)"></i><i style="background:#e53935"></i><i style="background:var(--accent)"></i><i style="background:#e53935"></i></span>',
     forca: '<span class="ic-forca">A_O_</span>',
     ultima: '<span class="ic-uno" style="display:flex;gap:3px"><span class="uc r">7</span><span class="uc b">⊘</span><span class="uc w"><span class="wheel"></span></span></span>',
+    caca: '<span class="ic-caca"><i>C</i><i class="on">A</i><i>Ç</i><i>P</i><i class="on">A</i><i>L</i><i>V</i><i>R</i><i class="on">A</i></span>',
     pontos: '<span class="ic-pts">' + Array.from({ length: 9 }, (_, i) => `<i style="width:10px;height:10px;border-radius:50%;background:${[0, 1, 3, 4].includes(i) ? 'var(--accent)' : '#f2efe4'}"></i>`).join('') + '</span>',
     paciencia: '<span style="--cw:30px;position:relative;width:64px;height:44px"><span class="pc" style="left:0;transform:rotate(-8deg)"><span class="tl">A♠</span></span><span class="pc red" style="left:22px;transform:rotate(6deg)"><span class="tl">K♥</span></span></span>',
   };
@@ -1894,14 +2055,15 @@ function renderMenu() {
   $('cards').innerHTML = (solo ? SOLO_GAMES : ONLINE_GAMES).map((k) => {
     const g = GAMES[k];
     const st = k === 'domino' ? app.v : G[k];
-    const sc = k === 'paciencia' ? null : st?.scores, played = sc && sc[1] + sc[2] + sc.draws > 0;
+    const sc = k === 'paciencia' || (k === 'caca' && solo) ? null : st?.scores, played = sc && sc[1] + sc[2] + sc.draws > 0;
     const going = k === 'domino' ? st?.roundStatus === 'playing' && st.board.length > 0
       : k === 'forca' ? st && st.status !== 'finished' && (st.status === 'guessing')
       : k === 'ultima' ? st && st.status === 'playing' && !!st.last
       : k === 'paciencia' ? st && st.status === 'playing' && st.moves > 0
       : k === 'pontos' ? st && st.status === 'playing' && (st.h.some(Boolean) || st.v.some(Boolean))
+      : k === 'caca' ? st && st.status === 'playing' && st.words.some((w) => w.by)
       : st && st.status === 'playing' && (st.board || st.grid).some(Boolean);
-    const desc = k === 'domino' && solo ? 'Contra o Bot-Kelvin' : g.desc;
+    const desc = k === 'domino' && solo ? 'Contra o Bot-Kelvin' : k === 'caca' && solo ? 'Ache tudo contra o relógio' : g.desc;
     const extra = k === 'paciencia' && G.pacStats?.played ? `<span class="s">Vitórias: ${G.pacStats.won} de ${G.pacStats.played}</span>` : '';
     return `<button class="card" data-pick="${k}" ${app.busy ? 'disabled' : ''}>
       <span class="ic">${icons[k]}</span><span class="t">${g.title}</span><span class="s">${desc}</span>
@@ -2077,6 +2239,96 @@ function renderUltima() {
 }
 
 /* ---------- Pontinhos ---------- */
+/* ---------- Caça-palavras ---------- */
+const cacaElapsed = (st) => (st.t1 || Date.now()) - st.t0;
+function ccHL(cls, x, y, dx, dy, L) {
+  const g = $('caca-grid'), n = app.G.caca.n, cw = g.clientWidth / n, h = cw * 0.82;
+  const x1 = (x + 0.5) * cw, y1 = (y + 0.5) * cw, dist = Math.hypot(dx, dy) * (L - 1) * cw;
+  const e = document.createElement('div'); e.className = 'cc-hl ' + cls;
+  e.style.cssText = `left:${x1 - h / 2}px;top:${y1 - h / 2}px;width:${dist + h}px;height:${h}px;transform-origin:${h / 2}px ${h / 2}px;transform:rotate(${Math.atan2(dy, dx)}rad)`;
+  g.appendChild(e); return e;
+}
+function renderCaca() {
+  const st = app.G.caca; if (!st) return;
+  const me = app.mySeat, op = otherSeat(me), solo = app.role === 'solo', done = st.status === 'finished';
+  const lv = Caca.LEVELS[st.level], tema = st.tema === 'mix' ? { nome: 'Temas misturados', ic: '🔀' } : Caca.TEMAS[st.tema];
+  $('t-caca').querySelector('.cc-online').hidden = solo;
+  $('caca-round').textContent = `Partida ${st.round}`;
+  $('caca-tema').innerHTML = `${tema.ic} ${esc(tema.nome)}<small>${lv.nome} · ${st.n}×${st.n} · ${st.words.length} palavras</small>`;
+  $('caca-pts').innerHTML = solo ? `<span class="me">${st.points[1]} de ${st.words.length}</span>`
+    : `<span class="me">Você ${st.points[me]}</span><span class="op">${esc(nameOf(op))} ${st.points[op]}</span>`;
+  const canCfg = done || !st.words.some((w) => w.by), cfg = st.cfg;
+  $('caca-cfg').innerHTML = !canCfg ? '' :
+    `<select id="caca-level" aria-label="Nível">${Object.entries(Caca.LEVELS).map(([k, l]) => `<option value="${k}" ${k === cfg.level ? 'selected' : ''}>${l.nome}</option>`).join('')}</select>` +
+    (cfg.level === 'insano' ? '' : `<select id="caca-temasel" aria-label="Tema"><option value="random">🎲 Tema aleatório</option>${Object.entries(Caca.TEMAS).map(([k, t]) => `<option value="${k}" ${k === cfg.tema ? 'selected' : ''}>${t.ic} ${t.nome}</option>`).join('')}</select>`);
+  const g = $('caca-grid');
+  if (g.dataset.key !== st.grid) {
+    g.dataset.key = st.grid; app.cacaSeen = new Set(st.words.filter((w) => w.by).map((w) => w.w));
+    g.style.gridTemplateColumns = `repeat(${st.n},1fr)`;
+    g.innerHTML = [...st.grid].map((c) => `<span>${c}</span>`).join('');
+  }
+  g.style.fontSize = (g.clientWidth / st.n * 0.52) + 'px';
+  g.querySelectorAll('.cc-hl:not(.drag)').forEach((e) => e.remove());
+  for (const p of st.words) {
+    if (!p.by && !(done && p.x != null)) continue;
+    const e = ccHL(p.by ? (p.by === me ? 'me' : 'op') : 'miss', p.x, p.y, p.dx, p.dy, p.w.length);
+    if (p.by && !app.cacaSeen.has(p.w)) { e.classList.add('new'); app.cacaSeen.add(p.w); }
+  }
+  $('caca-list').innerHTML = st.words.map((p) => {
+    const who = p.by ? (p.by === me ? 'me' : 'op') : '';
+    return `<span class="${who || (p.w ? (done ? 'left' : '') : 'hid')}">${p.w ? p.w : `<i>${'●'.repeat(p.len)}</i> ${p.len}`}</span>`;
+  }).join('');
+  $('caca-tip').textContent = done ? '' : lv.decoys ? 'Todas as direções, e cuidado com as letras-isca: começos de palavras que não estão na lista.'
+    : lv.hide ? 'Palavras em todas as direções, até de trás para frente.' : 'Arraste o dedo da primeira à última letra.';
+  const box = $('caca-turn'); box.hidden = !done;
+  if (done) turnBox(box, st.winner === me, solo ? `Você achou todas! 🎉` : endTitle('caca', st),
+    solo ? `Tempo ${fmtTime(st.t1 - st.t0)}${st.record ? ' · novo recorde!' : ''}` : `${st.points[me]} × ${st.points[op]} palavras`);
+  afterButtons($('caca-after'), done, 'caca');
+}
+const ccDrag = { on: false };
+function ccCell(e) {
+  const r = $('caca-grid').getBoundingClientRect(), n = app.G.caca.n, cl = (v) => Math.max(0, Math.min(n - 1, v));
+  return [cl(Math.floor((e.clientX - r.left) / r.width * n)), cl(Math.floor((e.clientY - r.top) / r.height * n))];
+}
+function ccLine(a, b) {
+  const n = app.G.caca.n, dx = b[0] - a[0], dy = b[1] - a[1];
+  if (!dx && !dy) return { dx: 1, dy: 0, L: 1 };
+  const k = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), ux = Math.round(Math.cos(k * Math.PI / 4)), uy = Math.round(Math.sin(k * Math.PI / 4));
+  let L = Math.max(Math.abs(dx), Math.abs(dy)) + 1;
+  while (L > 1) { const ex = a[0] + ux * (L - 1), ey = a[1] + uy * (L - 1); if (ex >= 0 && ex < n && ey >= 0 && ey < n) break; L--; }
+  return { dx: ux, dy: uy, L };
+}
+function ccDraw() {
+  ccDrag.el?.remove();
+  const { dx, dy, L } = ccLine(ccDrag.a, ccDrag.b);
+  ccDrag.el = ccHL('drag', ccDrag.a[0], ccDrag.a[1], dx, dy, L); ccDrag.line = { dx, dy, L };
+}
+$('caca-wrap').addEventListener('pointerdown', (e) => {
+  const st = app.G?.caca; if (!st || st.status !== 'playing' || app.busy || e.button > 0) return;
+  e.preventDefault(); $('caca-wrap').setPointerCapture?.(e.pointerId);
+  Object.assign(ccDrag, { on: true, id: e.pointerId, a: ccCell(e), b: ccCell(e) }); ccDraw();
+});
+$('caca-wrap').addEventListener('pointermove', (e) => {
+  if (!ccDrag.on || e.pointerId !== ccDrag.id) return;
+  const b = ccCell(e); if (b[0] !== ccDrag.b[0] || b[1] !== ccDrag.b[1]) { ccDrag.b = b; ccDraw(); }
+});
+function ccEnd(e) {
+  if (!ccDrag.on || e.pointerId !== ccDrag.id) return;
+  ccDrag.on = false;
+  const { dx, dy, L } = ccDrag.line, a = ccDrag.a, el = ccDrag.el; ccDrag.el = null;
+  setTimeout(() => el?.remove(), 250);
+  if (e.type === 'pointerup' && L >= 2) act({ t: 'caca', a, b: [a[0] + dx * (L - 1), a[1] + dy * (L - 1)] });
+}
+$('caca-wrap').addEventListener('pointerup', ccEnd);
+$('caca-wrap').addEventListener('pointercancel', ccEnd);
+$('t-caca').addEventListener('change', (e) => {
+  if (e.target.id !== 'caca-level' && e.target.id !== 'caca-temasel') return;
+  const cfg = app.G.caca.cfg;
+  act({ t: 'caca-cfg', level: $('caca-level').value, tema: $('caca-temasel')?.value || cfg.tema });
+});
+setInterval(() => { const c = $('caca-clock'); if (c && app.G?.screen === 'caca' && app.G.caca?.status === 'playing') c.textContent = fmtTime(cacaElapsed(app.G.caca)); }, 1000);
+window.addEventListener('resize', () => { if (app.G?.screen === 'caca') renderCaca(); });
+
 function renderPontos() {
   const st = app.G.pontos; if (!st) return;
   const me = app.mySeat, op = otherSeat(me), N = st.n, S = 64, P = 14, size = N * S + P * 2;
@@ -2478,7 +2730,7 @@ async function keepAwake(on) {
   } catch { wakeLock = null; /* sem suporte ou bateria fraca */ }
 }
 if (isStandalone()) document.documentElement.classList.add('is-app');
-const APP_VERSION = 21;
+const APP_VERSION = 22;
 /** App instalado: ao voltar para ele, confere se há versão nova do site e recarrega (fora de partida). */
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -2570,6 +2822,7 @@ function snapOf(scr) {
   if (scr === 'ultima') return { a: st.top, b: st.counts[1] + st.counts[2], r: st.round, e: end(st) };
   if (scr === 'pontos') return { a: st.h.filter(Boolean).length + st.v.filter(Boolean).length, b: st.boxes.filter(Boolean).length, r: st.round, e: end(st) };
   if (scr === 'velha') return { a: st.board.filter(Boolean).length, r: st.round, e: end(st) };
+  if (scr === 'caca') return { a: st.words.filter((w) => w.by).length, r: st.round + ':' + st.t0, e: end(st) };
   if (scr === 'ligue4') return { a: st.grid.filter(Boolean).length, r: st.round, e: end(st) };
   if (scr === 'forca') return { a: st.guessed.length, b: st.wrong, r: st.round, e: end(st) };
   if (scr === 'paciencia') return { a: st.moves, b: Object.values(st.found).reduce((n, f) => n + f.length, 0), r: st.id, e: st.status === 'won' ? 'ganhou' : '' };
@@ -2584,6 +2837,7 @@ function playSounds(scr) {
   else if (scr === 'ultima') { if (now.a !== prev.a) sfx('card'); else if (now.b > prev.b) sfx('draw'); }
   else if (scr === 'pontos') { if (now.b > prev.b) sfx('point'); else if (now.a > prev.a) sfx('tick'); }
   else if (scr === 'velha') { if (now.a > prev.a) sfx('tick'); }
+  else if (scr === 'caca') { if (now.a > prev.a) sfx('point'); }
   else if (scr === 'ligue4') { if (now.a > prev.a) sfx('drop'); }
   else if (scr === 'forca') { if (now.b > prev.b) sfx('bad'); else if (now.a > prev.a) sfx('tick'); }
   else if (scr === 'paciencia') { if (now.b > prev.b) sfx('point'); else if (now.a !== prev.a) sfx('card'); }
@@ -2656,7 +2910,7 @@ document.addEventListener('click', (e) => {
 const HIST_KEY = 'mesa:historico';
 function getHist() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch { return []; } }
 function recordResult(scr, result) {
-  const op = scr === 'paciencia' ? null : nameOf(otherSeat(app.mySeat));
+  const op = scr === 'paciencia' || (scr === 'caca' && app.role === 'solo') ? null : nameOf(otherSeat(app.mySeat));
   const h = getHist(); h.push({ g: scr, op, r: result, t: Date.now() });
   try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(-2000))); } catch { /* sem storage */ }
 }
@@ -2679,7 +2933,7 @@ function renderRank() {
   const list = rows.map((p, i) => `<li><span class="pos">${medal[i] || i + 1}</span><span class="nm">${esc(p.nm)}${p.you ? ' (você)' : ''}<small>${p.v} vitória${p.v === 1 ? '' : 's'} · ${p.d} derrota${p.d === 1 ? '' : 's'}${p.e ? ` · ${p.e} empate${p.e === 1 ? '' : 's'}` : ''}${p.you ? '' : ' contra você'}</small></span><span class="rk-pts">${p.v}</span></li>`).join('');
   const per = {};
   for (const x of h) { const g = (per[x.g] ||= { v: 0, d: 0, e: 0 }); if (x.r === 'ganhou') g.v++; else if (x.r === 'perdeu') g.d++; else g.e++; }
-  const order = ['domino', 'ultima', 'pontos', 'velha', 'ligue4', 'forca', 'paciencia'];
+  const order = ['domino', 'caca', 'ultima', 'pontos', 'velha', 'ligue4', 'forca', 'paciencia'];
   const table = order.filter((g) => per[g]).map((g) => `<tr><td>${GAMES[g].title}</td><td>${per[g].v + per[g].d + per[g].e}</td><td>${per[g].v}</td><td>${per[g].d}</td></tr>`).join('');
   $('rank-body').innerHTML = `<ul class="rank-list">${list}</ul>
     <p class="muted small" style="margin:0 0 6px">Suas partidas por jogo</p>

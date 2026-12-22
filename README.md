@@ -1,7 +1,7 @@
 # Mesa de Jogos
 
 Jogos para dois pelo celular ou computador: gere o número da sala, passe para um amigo e escolham no menu entre
-**Dominó, Última!, Pontinhos, Jogo da Velha, Ligue 4 e Forca**. Tem chat com mensagens rápidas ("Calma aí", "Já volto"…),
+**Dominó, Caça-palavras, Última!, Pontinhos, Jogo da Velha, Ligue 4 e Forca**. Tem chat com mensagens rápidas ("Calma aí", "Já volto"…),
 que continua o mesmo em todos os jogos. O jogo inteiro é o `index.html`, sem servidor próprio, sem banco de
 dados e sem cadastro.
 
@@ -53,6 +53,7 @@ Na tela inicial, **🃏 Jogar sozinho** abre um menu com:
   jogador de verdade enxerga: a própria mão, a mesa, quantas peças você tem e quando você comprou ou passou.
   Prefere bater, soltar peças pesadas e carroças cedo e deixar na mesa números que você não tem
   (vence cerca de 60% contra jogadores simples — dá para ganhar dele).
+- **Caça-palavras contra o relógio** — ache todas as palavras; guarda o seu recorde de tempo em cada nível.
 - **Paciência** (clássica, compra de 1 carta) — arraste a carta (ou a pilha) até onde quer, ou toque nela e ela vai sozinha para o lugar certo;
   se houver mais de um lugar possível, os destinos ficam marcados em verde e você toca no escolhido.
   Toque no monte para virar cartas. Tem **Desfazer**, **Nova partida** (pede confirmação) e **Terminar**,
@@ -86,6 +87,12 @@ Recarregou a página ou caiu a internet? Reconecta sozinho em poucos segundos, s
 - **Pontinhos** (jogo dos pontinhos): tabuleiro de 5×5 quadrados. Na sua vez, toque entre dois pontos vizinhos
   para riscar uma linha. Quem fecha o 4º lado de um quadrado ganha o ponto (o quadrado fica com a sua cor e
   inicial) e **joga de novo**. Quando todos os 25 quadrados forem fechados, vence quem tiver mais.
+- **Caça-palavras** (os dois ao mesmo tempo): arraste o dedo (ou o mouse) da primeira à última letra. Quem achar
+  primeiro leva a palavra, que fica com a sua cor nas duas telas; no fim vence quem achou mais. Cada partida sorteia um
+  tema (ou escolha um): Frutas, Animais, Cidades do Brasil, Futebol, Comidas, Profissões, Cores, Objetos da casa,
+  Nordeste e Cripto. Níveis: **Normal** (10×10, 8 palavras, lista à mostra), **Difícil** (14×14, 14 palavras, todas as
+  direções, lista só com o tamanho) e **Insano** (16×16, 20 palavras, temas misturados e letras-isca). O nível e o tema
+  podem ser trocados antes de alguém achar a primeira palavra. Sozinho, é contra o relógio, com recorde por nível.
 - **Jogo da Velha**: ✕ e ◯, quem começa alterna a cada partida.
 - **Ligue 4**: toque numa coluna para soltar a ficha; vence quem alinhar 4 (linha, coluna ou diagonal).
 - **Forca**: um escolhe a palavra (com dica opcional), o outro chuta letras — 6 erros completam a forca.
