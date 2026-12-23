@@ -1,7 +1,7 @@
 # Mesa de Jogos
 
 Jogos para dois pelo celular ou computador: gere o número da sala, passe para um amigo e escolham no menu entre
-**Dominó, Caça-palavras, Stop, Última!, Pontinhos, Jogo da Velha, Ligue 4 e Forca**. Tem chat com mensagens rápidas ("Calma aí", "Já volto"…),
+**Dominó, Caça-palavras, Stop, Termo, Duelo de letras, Última!, Pontinhos, Jogo da Velha, Ligue 4 e Forca**. Tem chat com mensagens rápidas ("Calma aí", "Já volto"…),
 que continua o mesmo em todos os jogos. O jogo inteiro é o `index.html`, sem servidor próprio, sem banco de
 dados e sem cadastro.
 
@@ -103,6 +103,15 @@ Recarregou a página ou caiu a internet? Reconecta sozinho em poucos segundos, s
   a rodada fecha em 2 minutos. Depois cada um confere as respostas do outro (✓/✗; as que não começam com a letra já
   vêm recusadas). Pontos: 10 resposta só sua, 5 se os dois escreveram igual, 0 em branco ou recusada.
   5 rodadas por partida; vence quem somar mais.
+- **Termo** (para dois ou sozinho): adivinhe a palavra de 5 letras em 6 chances. Verde = letra no lugar certo,
+  amarelo = está na palavra em outro lugar, cinza = não tem. Em dupla, os dois tentam a mesma palavra (você vê só as
+  cores do outro); 5 palavras por partida, acertar mais cedo vale mais (6 pontos na 1ª tentativa … 1 na 6ª).
+  Sozinho: **palavra do dia** (uma por dia, igual para todo mundo) ou **modo livre**, com sequência de acertos.
+- **Duelo de letras** (para dois ou sozinho): 7 letras numa roda; arraste o dedo (ou digite) para formar palavras de
+  3 letras ou mais. 3 letras = 1 ponto, 4 = 2, 5 = 4, 6 = 6, 7 = 10. Rodadas de 2 minutos; em dupla são 3 rodadas e você
+  só vê quantas palavras o outro achou. No fim aparecem todas as palavras possíveis.
+  As palavras vêm de uma lista com ~29 mil palavras em português (arquivo `palavras.txt`, conferida pelo corretor
+  ortográfico do LibreOffice).
 - **Jogo da Velha**: ✕ e ◯, quem começa alterna a cada partida.
 - **Ligue 4**: toque numa coluna para soltar a ficha; vence quem alinhar 4 (linha, coluna ou diagonal).
 - **Forca**: um escolhe a palavra (com dica opcional), o outro chuta letras — 6 erros completam a forca.
