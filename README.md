@@ -91,6 +91,9 @@ Recarregou a página ou caiu a internet? Reconecta sozinho em poucos segundos, s
 - **Pontinhos** (jogo dos pontinhos): tabuleiro de 5×5 quadrados. Na sua vez, toque entre dois pontos vizinhos
   para riscar uma linha. Quem fecha o 4º lado de um quadrado ganha o ponto (o quadrado fica com a sua cor e
   inicial) e **joga de novo**. Quando todos os 25 quadrados forem fechados, vence quem tiver mais.
+- **Caça-palavras para 3**: com 2 jogando, uma terceira pessoa pode entrar com o mesmo número da sala (ou o QR code).
+  Com 3 na sala só o Caça-palavras fica liberado; o 3º jogador tem a cor roxa e no fim aparece o pódio. Se ele sair,
+  a sala volta a ser de 2 e todos os jogos abrem de novo.
 - **Caça-palavras** (os dois ao mesmo tempo): arraste o dedo (ou o mouse) da primeira à última letra. Quem achar
   primeiro leva a palavra, que fica com a sua cor nas duas telas; no fim vence quem achou mais. Cada partida sorteia um
   tema (ou escolha um): Frutas, Animais, Cidades do Brasil, Futebol, Comidas, Profissões, Cores, Objetos da casa,
@@ -147,3 +150,8 @@ Também funciona no GitHub Pages ou abrindo o arquivo por qualquer hospedagem es
 - **Servidor público do PeerJS**: é gratuito e sem garantia; se estiver fora do ar, o link não conecta. Algumas
   redes corporativas ou de celular muito restritas podem bloquear a conexão direta.
 - O chat não é guardado em nenhum servidor: só existe nos dois navegadores (últimas 100 mensagens no anfitrião).
+
+### Menu
+- No topo fica o cartão da sala (quem está jogando, se está online, o número e o botão do QR code).
+- O botão **⋯** junta tema claro/escuro, Ajustes, Ranking e Fechar sala (ou Sair).
+- A chave ao lado de "Escolha o jogo" alterna entre **lista** e **só ícones**; cada aparelho lembra a escolha.
